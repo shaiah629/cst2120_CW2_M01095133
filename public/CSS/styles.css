@@ -3,8 +3,8 @@
 
 /* Global formatting */
 * {
-    margin: 0;
-    padding: 0;
+    margin: 0px;
+    padding: 0px;
     font-family: "Comfortaa", Helvetica, Arial;
     color: #000;
 }
@@ -13,7 +13,7 @@
 .Container {
     display: grid;
     min-height: 100vh;
-    grid-template-columns: 0.3fr 1fr 0.3fr; /* 3 columns */
+    grid-template-columns: 1fr 0.3fr; /* 3 columns */
     gap: 0px;
 }
 
@@ -22,25 +22,40 @@
     border: 1px solid #dddddd;
 }
 
+/* Navigation bar */
+#NavBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
 /* Logo image formatting */
 #LogoImage {
     display: block;
-    margin: 0 auto;
-    height: 60px;
+    height: 50px;
     width: auto;
+}
+
+/* Search bar stying + formatting */
+#SearchBar {
+    padding: 10px 12px;
+    width: 30vw; /* Sizes search bar to 30% of browser window width */
+    font-size: 12px;
+    border-style: solid;
+    border-radius: 30px;
+    border-color: #dddddd;
 }
 
 /* Links formatting */
 #NavLinks {
+    display: flex;
     list-style: none;
     margin: 10px; 
+    gap: 30px;
 }
 
-#NavLinks ul {
-    display: flex;
-    gap: 20px;
-}
-
+/* Navigation links text styling */
 #NavLinks a {
     text-decoration: none;
     font-size: 16px;
