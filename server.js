@@ -1,3 +1,5 @@
+'use-strict';
+
 //Import the express module
 import express from 'express';
 
