@@ -11,15 +11,21 @@
 
 /* Page formatting */
 .Container {
-    display: grid;
     min-height: 100vh;
-    grid-template-columns: 1fr 0.3fr; /* 3 columns */
-    gap: 0px;
 }
 
 .Column {
     padding: 20px;
     border: 1px solid #dddddd;
+}
+
+.Page.Active {
+    display: grid;
+    grid-template-columns: 1fr 0.3fr;
+}
+
+.Page {
+    display: none;
 }
 
 /* Navigation bar */

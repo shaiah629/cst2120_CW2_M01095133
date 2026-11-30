@@ -4,13 +4,14 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" type="text/css" href="../CSS/styles.css">
+        <script src="../JS/script.js" defer></script> 
         <title>artify</title>
     </head>
 
     <body>
         <!-- Navigation bar -->
         <nav id="NavBar">
-            <a href="index.html">
+            <a href="#Home">
                 <img src="../Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
                 <form role="Search">
             </a>
@@ -19,39 +20,43 @@
                 
             </form>
                 <ul id="NavLinks">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Notifications</a></li>
-                <li><a href="#">Register</a></li>
-                <li><a href="#">Login</a></li>
-                <li><a href="#">Profile</a></li>
+                <li><a href="#Home">Home</a></li>
+                <li><a href="#Notifications">Notifications</a></li>
+                <li><a href="#Register">Register</a></li>
+                <li><a href="#Login">Login</a></li>
+                <li><a href="#Profile">Profile</a></li>
             </ul>
         </nav>
         
         <!-- Content container -->
         <div class="Container">
-            
-            <section id="Home">
+            <!-- Website sections -->
+            <section id="Home" class="Page">
                 <div class="Column" id="Feed">
                     <p>Feed will be displayed here</p>
-                    <button class="Button">POST</button>
+                    <button class="Button">Post</button>
                 </div>
     
-                <div class="Column" id="SuggestedUsers">
-                    <p>Suggested users will display here</p>
+                <div class="Column">
+                    <div id="SuggestedUsers">
+                        <p>Suggested users will be displayed here</p>
+                    </div>
                 </div>
             </section>
 
-            <section id="Notifications">
+            <section id="Notifications" class="Page">
                 <div class="Column" id="Notification">
-                    <p>Notifications will display here</p>
+                    <p>Notifications will be displayed here</p>
                 </div>
 
-                <div class="Column" id="SuggestedUsers">
-                    <p>Suggested users will display here</p>
+                <div class="Column">
+                    <div id="SuggestedUsers">
+                        <p>Suggested users will be displayed here</p>
+                    </div>
                 </div>
             </section>
 
-            <section id="Register">
+            <section id="Register" class="Page">
                 <div class="RegisterForm">
                     <h1>Register</h1>
                     <form>
@@ -65,45 +70,47 @@
                         
                         <p class="Fieldtitle">Username:</p>
                         <input type="text" id="UsernameRegister">
-                        <p id="UsernameError"></p>
+                        <p class="UsernameError"></p>
 
                         <p class="Fieldtitle">Password:</p>
                         <input type="password" id="PasswordRegister">
-                        <p id="PasswordError"></p>
+                        <p class="PasswordError"></p>
 
-                        <p id="Result"></p>
-                        <button id="Submit" onclick="ProcessRegister()">Submit</button>
+                        <p class="Result"></p>
+                        <button type="button" class="Submit" onclick="ProcessRegister()">Submit</button>
                     </form>
                 </div>
             </section>
 
-            <section id="Login">
+            <section id="Login" class="Page">
                 <div class="LoginForm">
                     <h1>Login</h1>
                     <form>
                         <p class="Fieldtitle">Username:</p>
                         <input type="text" id="UsernameLogin">
-                        <p id="UsernameError"></p>
+                        <p class="UsernameError"></p>
 
                         <p class="Fieldtitle">Password:</p>
                         <input type="password" id="PasswordLogin">
-                        <p id="PasswordError"></p>
+                        <p class="PasswordError"></p>
 
-                        <p id="Result"></p>
-                        <button id="Submit" onclick="ProcessLogin()">Submit</button>
-                        <p id="NoAccount">Want to join our community? Register <a href="#">here!</a></p>
+                        <p class="Result"></p>
+                        <button type="button" class="Submit" onclick="ProcessLogin()">Submit</button>
+                        <p id="NoAccount">Want to join our community? Register <a href="#Register">here!</a></p>
                     </form>
                 </div>
             </section>
 
-            <section id="Profile">
+            <section id="Profile" class="Page">
                 <div class="Column" id="UserPosts">
                     <p>User posts will be displayed here</p>
-                    <button class="Button">POST</button>
+                    <button class="Button">Post</button>
                 </div>
 
-                <div class="Column" id="SuggestedUsers">
-                    <p>Suggested users will display here</p>
+                <div class="Column">
+                    <div id="SuggestedUsers">
+                        <p>Suggested users will be displayed here</p>
+                    </div>
                 </div>
             </section>
 
