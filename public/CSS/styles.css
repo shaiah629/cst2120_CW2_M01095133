@@ -23,6 +23,13 @@
 }
 
 /* Navigation bar */
+/* Make navigation bar stay at the top while scrolling */
+/* nav {
+    position: sticky;
+    top: 0px;
+    z-index: 100;
+} */
+
 #NavBar {
     display: flex;
     justify-content: space-between;

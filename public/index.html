@@ -20,8 +20,9 @@
             </form>
                 <ul id="NavLinks">
                 <li><a href="#">Home</a></li>
-                <li><a href="#">Explore</a></li>
                 <li><a href="#">Notifications</a></li>
+                <li><a href="#">Register</a></li>
+                <li><a href="#">Login</a></li>
                 <li><a href="#">Profile</a></li>
             </ul>
         </nav>
@@ -29,14 +30,82 @@
         <!-- Content container -->
         <div class="Container">
             
-            <div class="Column" id="Feed">
-                <p>Feed</p>
-                <button class="Button">POST</button>
-            </div>
+            <section id="Home">
+                <div class="Column" id="Feed">
+                    <p>Feed will be displayed here</p>
+                    <button class="Button">POST</button>
+                </div>
+    
+                <div class="Column" id="SuggestedUsers">
+                    <p>Suggested users will display here</p>
+                </div>
+            </section>
 
-            <div class="Column" id="RightBar">
-                <p>Right bar</p>
-            </div>
+            <section id="Notifications">
+                <div class="Column" id="Notification">
+                    <p>Notifications will display here</p>
+                </div>
+
+                <div class="Column" id="SuggestedUsers">
+                    <p>Suggested users will display here</p>
+                </div>
+            </section>
+
+            <section id="Register">
+                <div class="RegisterForm">
+                    <h1>Register</h1>
+                    <form>
+                        <p class="Fieldtitle">Name:</p>
+                        <input type="text" id="NameRegister">
+                        <p id="NameError"></p>
+                        
+                        <p class="Fieldtitle">Email:</p>
+                        <input type="text" id="EmailRegister"> 
+                        <p id="EmailError"></p>
+                        
+                        <p class="Fieldtitle">Username:</p>
+                        <input type="text" id="UsernameRegister">
+                        <p id="UsernameError"></p>
+
+                        <p class="Fieldtitle">Password:</p>
+                        <input type="password" id="PasswordRegister">
+                        <p id="PasswordError"></p>
+
+                        <p id="Result"></p>
+                        <button id="Submit" onclick="ProcessRegister()">Submit</button>
+                    </form>
+                </div>
+            </section>
+
+            <section id="Login">
+                <div class="LoginForm">
+                    <h1>Login</h1>
+                    <form>
+                        <p class="Fieldtitle">Username:</p>
+                        <input type="text" id="UsernameLogin">
+                        <p id="UsernameError"></p>
+
+                        <p class="Fieldtitle">Password:</p>
+                        <input type="password" id="PasswordLogin">
+                        <p id="PasswordError"></p>
+
+                        <p id="Result"></p>
+                        <button id="Submit" onclick="ProcessLogin()">Submit</button>
+                        <p id="NoAccount">Want to join our community? Register <a href="#">here!</a></p>
+                    </form>
+                </div>
+            </section>
+
+            <section id="Profile">
+                <div class="Column" id="UserPosts">
+                    <p>User posts will be displayed here</p>
+                    <button class="Button">POST</button>
+                </div>
+
+                <div class="Column" id="SuggestedUsers">
+                    <p>Suggested users will display here</p>
+                </div>
+            </section>
 
         </div>
     </body>
