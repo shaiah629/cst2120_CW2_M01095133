@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" type="text/css" href="../CSS/styles.css">
-        <script src="../JS/script.js" defer></script> 
+        <link rel="stylesheet" type="text/css" href="/../CSS/styles.css">
+        <script src="/../JS/script.js" defer></script> 
         <title>artify</title>
     </head>
 
@@ -12,7 +12,7 @@
         <!-- Navigation bar -->
         <nav id="NavBar">
             <a href="#Home">
-                <img src="../Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
+                <img src="/../Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
                 <form role="Search">
             </a>
                     
@@ -20,11 +20,10 @@
                 
             </form>
                 <ul id="NavLinks">
-                <li><a href="#Home">Home</a></li>
-                <li><a href="#Notifications">Notifications</a></li>
-                <li><a href="#Register">Register</a></li>
-                <li><a href="#Login">Login</a></li>
-                <li><a href="#Profile">Profile</a></li>
+                <li><a href="/index.html/M01095133/Home">Home</a></li>
+                <li><a href="/index.html/M01095133/Notifications">Notifications</a></li>
+                <li><a id="RegisterLink" href="/index.html/M01095133/Register">Register</a></li>
+                <li><a id="LoginLink" href="/index.html/M01095133/Login">Login</a></li>
             </ul>
         </nav>
         
@@ -62,19 +61,19 @@
                         <h1>Register</h1>
                         <p class="FieldTitle">Name:</p>
                         <input type="text" id="NameRegister">
-                        <p id="NameError"></p>
+                        <p class="FormError" id="NameError"></p>
                         
                         <p class="FieldTitle">Email:</p>
                         <input type="text" id="EmailRegister"> 
-                        <p id="EmailError"></p>
+                        <p class="FormError" id="EmailError"></p>
                         
                         <p class="FieldTitle">Username:</p>
                         <input type="text" id="UsernameRegister">
-                        <p class="UsernameError"></p>
+                        <p class="FormError" id="UsernameErrorRegister"></p>
 
                         <p class="FieldTitle">Password:</p>
                         <input type="password" id="PasswordRegister">
-                        <p class="PasswordError"></p>
+                        <p class="FormError" id="PasswordErrorRegister"></p>
 
                         <p class="Result" id="ResultRegister"></p>
                         <button type="button" class="Submit" onclick="processRegister()">Submit</button>
@@ -88,11 +87,11 @@
                         <h1>Login</h1>
                         <p class="FieldTitle">Username:</p>
                         <input type="text" id="UsernameLogin">
-                        <p class="UsernameError"></p>
+                        <p class="FormError" id="UsernameErrorLogin"></p>
 
                         <p class="FieldTitle">Password:</p>
                         <input type="password" id="PasswordLogin">
-                        <p class="PasswordError"></p>
+                        <p class="FormError" id="PasswordErrorLogin"></p>
 
                         <p class="Result" id="ResultLogin"></p>
                         <button type="button" class="Submit" onclick="processLogin()">Submit</button>

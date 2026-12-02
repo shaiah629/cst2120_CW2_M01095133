@@ -1,16 +1,16 @@
 'use-strict';
 
 // Imports 
-import express from 'express';
-import bodyParser from 'body-parser';
-import expressSession from 'express-session';
+import express from "express";
+import bodyParser from "body-parser";
+import expressSession from "express-session";
 
 const app = express();
 app.use(bodyParser.json());
 
 app.use(
     expressSession({
-        secret: 'Artify secret',
+        secret: "Artify secret",
         cookie: {maxAge: 60000},
         resave: false,
         saveUninitialized: true
@@ -21,7 +21,7 @@ app.use(
 const userArray = [];
 
 // Register user
-app.post('/M01095133/register', (request, response) => {
+app.post("/M01095133/Register", (request, response) => {
     // Get data from message body
     const newUser = request.body;
     console.log("Data recieved: " + JSON.stringify(newUser))
@@ -41,7 +41,7 @@ app.post('/M01095133/register', (request, response) => {
 })
 
 // Login user
-app.post('/M01095133/login', (request, response) => {
+app.post("/M01095133/Login", (request, response) => {
     const userLogin = request.body;
     console.log(userLogin);
 
@@ -61,7 +61,7 @@ app.post('/M01095133/login', (request, response) => {
 })
 
 // Return login status
-app.get('/M01095133/login', (request, response) => {
+app.get("/M01095133/Login", (request, response) => {
     if (!("email" in request.session))
         response.send({login: false});
     else {
@@ -70,7 +70,7 @@ app.get('/M01095133/login', (request, response) => {
 });
 
 // Logout user
-app.delete('/M01095133/login', (request, response) => {
+app.delete("/M01095133/Login", (request, response) => {
     request.session.destroy(err => {
         if(err)
             response.send({error: JSON.stringify(err)});

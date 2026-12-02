@@ -117,7 +117,14 @@
     border-radius: 30px;
     border-color: #dddddd;
     padding: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 0px;
+}
+
+/* Form error message formatting */
+.FormError {
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #b41a1a;
 }
 
 /* Register and Login form formatting */
@@ -147,7 +154,7 @@
     height: 40px;
     width: 150px;
     padding: 6px;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
     border-style: none;
     border-radius: 30px;
     font-size: 16px;
@@ -160,6 +167,11 @@
     height: 15px;
     padding: 0px;
     margin: 0px;
+}
+
+/* No account text formatting */
+#NoAccount {
+    text-align: center;
 }
 
 

@@ -1,20 +1,34 @@
 'use-strict';
 
+// Check login function
+window.onload = checkLogin;
+function checkLogin() {
+    const registerLink = document.getElementById("RegisterLink");
+    const loginLink = document.getElementById("LoginLink");
+
+    // Session storage for now, change to database later...
+    if (sessionStorage.loggedInUsr) {
+        registerLink.textContent = "Profile";
+        registerLink.href = "/index.html/M01095133/Profile";
+
+        loginLink.textContent = "Log-out";
+        loginLink.onclick = function() {
+            sessionStorage.removeItem("loggedInUsr");
+        };
+    }
+}
+
 // Show page function
 function showPage() {
-    const id = location.hash.slice(1) || "Home"; // Default page is home 
-    const pages = document.querySelectorAll(".Page");
-    
-    // Loops through each page then handles which page will be visible
-    pages.forEach(page => {
+    const id = location.pathname.split("/")[3] || "Home"; // Default page is home 
+    document.querySelectorAll(".Page").forEach(page => {
         page.classList.toggle("Active", page.id === id);
     });
 }
-
-// Runs showpage() every time the hash changes
-window.addEventListener("hashchange", showPage);
+// Runs showpage()
 showPage();
-console.log("script loaded");
+console.log("script loaded"); // Remove later
+
 
 // Process register function
 function processRegister() {
@@ -31,14 +45,14 @@ function processRegister() {
     
     let nameError = document.getElementById("NameError");
     let emailError = document.getElementById("EmailError");
-    let usernameError = document.getElementById("UsernameError");
-    let passwordError = document.getElementById("PasswordError");
+    let usernameErrorRegister = document.getElementById("UsernameErrorRegister");
+    let passwordErrorRegister = document.getElementById("PasswordErrorRegister");
 
     // Holds error messages
     nameError.textContent = ""; // .textContent changes the text inside html
-    usernameError.textContent = "";
     emailError.textContent = "";
-    passwordError.textContent = "";
+    usernameErrorRegister.textContent = "";
+    passwordErrorRegister.textContent = "";
     
     // Field regex
     const nameRegex = /^[a-zA-Z\s]{2,50}$/;
@@ -49,55 +63,55 @@ function processRegister() {
     let valid = true;
 
     if (name === "") {
-        document.getElementById("nameError").innerHTML = "Name cannot be empty.";
+        nameError.innerHTML = "Name cannot be empty.";
         valid = false;
     }
     else if (!nameRegex.test(name)) {
-        document.getElementById("nameError").innerHTML = "Invalid name.";
+        nameError.innerHTML = "Invalid name.";
         valid = false;
     }
 
     if (username === "") {
-        document.getElementById("usernameError").innerHTML = "Username cannot be empty.";
+        usernameErrorRegister.innerHTML = "Username cannot be empty.";
         valid = false;
     }
 
     else if (!usernameRegex.test(username)) {
-        document.getElementById("usernameError").innerHTML = "Invalid username.";
+        usernameErrorRegister.innerHTML = "Invalid username.";
         valid = false;
     }
 
     if (email === "") {
-        document.getElementById("emailError").innerHTML = "Email cannot be empty.";
+        emailError.innerHTML = "Email cannot be empty.";
         valid = false;
     }
     else if (!emailRegex.test(email)) {
-        document.getElementById("emailError").innerHTML = "Invalid email."
+        emailError.innerHTML = "Invalid email."
         valid = false;
     }
 
     if (passwordR === "") {
-        document.getElementById("passwordError").innerHTML = "Password cannot be empty.";
+        passwordErrorRegister.innerHTML = "Password cannot be empty.";
         valid = false;
     }
     else if (passwordR.length < 8) {
-        document.getElementById("passwordError").innerHTML = "Password must be at least 8 characters long.";
+        passwordErrorRegister.innerHTML = "Password must be at least 8 characters long.";
         valid = false;
     }
     else if (!/[A-Z]/.test(passwordR)) {
-        document.getElementById("passwordError").innerHTML = "Password must contain at least one uppercase letter.";
+        passwordErrorRegister.innerHTML = "Password must contain at least one uppercase letter.";
         valid = false;
     }
     else if (!/[a-z]/.test(passwordR)) {
-        document.getElementById("passwordError").innerHTML = "Password must contain at least one lowercase letter.";
+        passwordErrorRegister.innerHTML = "Password must contain at least one lowercase letter.";
         valid = false;
     }
     else if (!/\d/.test(passwordR)) {
-        document.getElementById("passwordError").innerHTML = "Password must contain at least one number.";
+        passwordErrorRegister.innerHTML = "Password must contain at least one number.";
         valid = false;
     }
     else if (!/[!@#$%^&*]/.test(passwordR)) {
-        document.getElementById("passwordError").innerHTML = "Password must contain at least one special character.";
+        passwordErrorRegister.innerHTML = "Password must contain at least one special character.";
         valid = false;
     }
     if (!valid) {
@@ -109,16 +123,15 @@ function processRegister() {
 // Storing register to local storage
 function storeUser() {
     let usrObject = {};
-    usrObject.name = document.getElementById("nameRegister").value;
-    usrObject.email = document.getElementById("emailRegister").value;
-    usrObject.username = document.getElementById("usernameRegister").value;
-    usrObject.passwordR = document.getElementById("passwordRegister").value;
-    usrObject.highScore = 0;
+    usrObject.name = NameRegister.value;
+    usrObject.email = EmailRegister.value;
+    usrObject.username = UsernameRegister.value;
+    usrObject.passwordR = PasswordRegister.value;
 
     let valid = true;
 
     if (localStorage.getItem(usrObject.username) !== null) {
-        document.getElementById("usernameError").innerHTML = "Username already exists.";
+        UsernameErrorRegister.innerHTML = "Username already exists.";
 
         valid = false;
     }
@@ -132,7 +145,7 @@ function storeUser() {
                 JSON.parse(localStorage[key]);
             // Compare emails
             if (user.email === usrObject.email) {
-                document.getElementById("emailError").innerHTML = "Email already exists.";
+                EmailErrorRegister.innerHTML = "Email already exists.";
                 valid = false;
             }
         }
@@ -147,12 +160,52 @@ function storeUser() {
     localStorage[usrObject.username] =
         JSON.stringify(usrObject);
 
-    document.getElementById("Result").innerHTML = "<b>Success! Redirecting to login...</b>";
+    document.getElementById("ResultRegister").innerHTML = "<b>Success! Redirecting to login...</b>";
     setTimeout(function() {
-        window.location.href = "#Login";
+        window.location.href = "/index.html/M01095133/Login";
     }, 2000); // On register submit redirect to login page after 2 seconds
 }
 
 function processLogin() {
 
+    const usernameLogin = document.getElementById("UsernameLogin");
+    const passwordLogin = document.getElementById("PasswordLogin");
+
+    // extracting data from the input
+    const username = usernameLogin.value;
+    const passwordL = passwordLogin.value;
+
+    let usernameErrorLogin = document.getElementById("UsernameErrorLogin");
+    let passwordErrorLogin = document.getElementById("PasswordErrorLogin");
+
+    // login validation
+    let valid = true;
+    if (username === "") {
+        usernameErrorLogin.innerHTML = "Please enter username.";
+        valid = false;
+    }
+    else if (localStorage[username] === undefined) {
+        usernameErrorLogin.innerHTML = "User does not exist.";
+        valid = false;
+    }
+    if (passwordL === "") {
+        passwordErrorLogin.innerHTML = "Please enter password";
+        valid = false;
+    }
+    if(!valid) {
+        return;
+    }
+
+    let usrObject = JSON.parse(localStorage[username]);
+    if(passwordL === usrObject.passwordR){
+        sessionStorage.loggedInUsr = usrObject.username;
+        setTimeout(function() {
+        window.location.href = "/index.html/M01095133/Home";
+        }, 2000); // On login submit redirect to home page after 2 seconds
+    }
+
+    else{
+        passwordErrorLogin.innerHTML = "Password is incorrect.";
+        valid = false;
+    }
 }
