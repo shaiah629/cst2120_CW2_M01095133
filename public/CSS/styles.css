@@ -16,7 +16,10 @@
 
 .Column {
     padding: 20px;
-    border: 1px solid #dddddd;
+    border: 1.5px solid #dddddd;
+    border-top-style: none;
+    border-bottom-style: none;
+    border-right-style: none;
 }
 
 .Page.Active {
@@ -34,6 +37,13 @@
     grid-template-columns: 1fr 0.3fr;
 }
 
+/* Page title formatting + text styling */
+.PageTitle {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
 /* Navigation bar */
 #NavBar {
     display: flex;
@@ -41,6 +51,7 @@
     align-items: center;
     padding: 10px 20px;
     background-color: #ffffff;
+    border-bottom: 1.5px solid #dddddd
 }
 
 /* Logo image formatting */
@@ -56,6 +67,7 @@
     width: 30vw; /* Sizes search bar to 30% of browser window width */
     font-size: 12px;
     border-style: solid;
+    border-width: 3px;
     border-radius: 30px;
     border-color: #dddddd;
 }
@@ -174,4 +186,48 @@
     text-align: center;
 }
 
+.Post {
+    border-style: solid;
+    border-radius: 30px;
+    border-color: #dddddd;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.PostHeader {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.PostUsername {
+    font-weight: bold;
+}
+
+.PostHeader img {
+    height: auto;
+    width: 50px;
+}
+
+.PostFooter {
+    display: flex;
+    gap: 20px;
+}
+
+.PostFooter img {
+    height: auto;
+    width: 30px;
+}
+
+.PostText {
+    text-align: justify;
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.PostImage {
+    height: auto;
+    width: 400px;
+    margin-bottom: 20px;
+}
 

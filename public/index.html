@@ -11,7 +11,7 @@
     <body>
         <!-- Navigation bar -->
         <nav id="NavBar">
-            <a href="#Home">
+            <a href="/index.html/M01095133/Home">
                 <img src="/../Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
                 <form role="Search">
             </a>
@@ -32,19 +32,37 @@
             <!-- Website sections -->
             <section id="Home" class="Page">
                 <div class="Column" id="Feed">
-                    <p>Feed will be displayed here</p>
-                    <button class="Button">Post</button>
-                </div>
-    
+                    <p class="PageTitle">Home</p>
+                    <!-- Dummy posts -->
+                    <div class="Post">
+                        <div class="PostHeader">
+                            <img src="/../Assets/Images/sampleusericon.png" id="SampleUserIcon" alt="User Icon">
+                            <p class="PostUsername">@sampleusername</p>
+                        </div>
+                        
+                        <div class="PostBody">
+                            <p class="PostText">This is my first post.</p>
+                            <img src="https://i.pinimg.com/1200x/b6/e8/38/b6e838afade8c146ec4073d36f52ec0f.jpg" class="PostImage" alt="Post Image">
+                        </div>
+                        
+                        <div class="PostFooter">
+                            <img src="/../Assets/Images/LikePostButton.svg" id="LikeButton">
+                            <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
+                        </div>
+                    </div> 
+                </div> 
+                
                 <div class="Column">
                     <div id="SuggestedUsers">
                         <p>Suggested users will be displayed here</p>
+                        <button class="Button">Post</button>
                     </div>
                 </div>
             </section>
-
+                
             <section id="Notifications" class="Page">
                 <div class="Column" id="Notification">
+                    <p class="PageTitle">Notifications</p>
                     <p>Notifications will be displayed here</p>
                 </div>
 
