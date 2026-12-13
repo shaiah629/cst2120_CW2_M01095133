@@ -6,7 +6,7 @@ function checkLogin() {
     const registerLink = document.getElementById("RegisterLink");
     const loginLink = document.getElementById("LoginLink");
 
-    // Session storage for now, change to database later...
+    // Session storage for now, connect to database later...
     if (sessionStorage.loggedInUsr) {
         registerLink.textContent = "Profile";
         registerLink.href = "/index.html/M01095133/Profile";
