@@ -30,59 +30,10 @@
         <!-- Content container -->
         <div class="Container">
             <!-- Website sections -->
+             <!-- Home page -->
             <section id="Home" class="Page">
                 <div class="Column" id="Feed">
-                    <!-- Dummy posts -->
-                    <div class="Post">
-                        <div class="PostHeader">
-                            <img src="/../Assets/Images/sampleusericon.png" id="SampleUserIcon" alt="User Icon">
-                            <p class="PostUsername">@sampleusername</p>
-                        </div>
-                        
-                        <div class="PostBody">
-                            <p class="PostText">This is my first post.</p>
-                            <img src="https://i.pinimg.com/1200x/b6/e8/38/b6e838afade8c146ec4073d36f52ec0f.jpg" class="PostImage" alt="Post Image">
-                        </div>
-                        
-                        <div class="PostFooter">
-                            <img src="/../Assets/Images/LikePostButton.svg" id="LikeButton">
-                            <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
-                        </div>
-                    </div> 
-
-                    <div class="Post">
-                        <div class="PostHeader">
-                            <img src="/../Assets/Images/sampleusericon.png" id="SampleUserIcon" alt="User Icon">
-                            <p class="PostUsername">@sampleusername</p>
-                        </div>
-                        
-                        <div class="PostBody">
-                            <p class="PostText">This is my first post.</p>
-                            <img src="https://i.pinimg.com/1200x/b6/e8/38/b6e838afade8c146ec4073d36f52ec0f.jpg" class="PostImage" alt="Post Image">
-                        </div>
-                        
-                        <div class="PostFooter">
-                            <img src="/../Assets/Images/LikePostButton.svg" id="LikeButton">
-                            <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
-                        </div>
-                    </div>
-
-                    <div class="Post">
-                        <div class="PostHeader">
-                            <img src="/../Assets/Images/sampleusericon.png" id="SampleUserIcon" alt="User Icon">
-                            <p class="PostUsername">@sampleusername</p>
-                        </div>
-                        
-                        <div class="PostBody">
-                            <p class="PostText">This is my first post.</p>
-                            <img src="https://i.pinimg.com/1200x/b6/e8/38/b6e838afade8c146ec4073d36f52ec0f.jpg" class="PostImage" alt="Post Image">
-                        </div>
-                        
-                        <div class="PostFooter">
-                            <img src="/../Assets/Images/LikePostButton.svg" id="LikeButton">
-                            <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
-                        </div>
-                    </div>
+                    <div id="HomePosts"></div>
                 </div> 
                 
                 <div class="Column SuggestedLayout">
@@ -99,7 +50,8 @@
                     </footer>
                 </div>
             </section>
-                
+            
+            <!-- Notifications page -->
             <section id="Notifications" class="Page">
                 <div class="Column" id="Notification">
                     <p class="PageTitle">Notifications</p>
@@ -120,6 +72,7 @@
                 <button class="Button">Post</button>
             </section>
 
+            <!-- Register page -->
             <section id="Register" class="Page">
                 <div class="FormLayout" id="RegisterForm">
                     <form>
@@ -146,6 +99,7 @@
                 </div>
             </section>
 
+            <!-- Login page -->
             <section id="Login" class="Page">
                 <div class="FormLayout" id="LoginForm">
                     <form>
@@ -165,10 +119,11 @@
                 </div>
             </section>
 
+            <!-- Profile page -->
             <section id="Profile" class="Page">
                 <div id="UserPofile" class="Column">
                     <p class="PageTitle" id="ProfileUsername"></p>
-                    <p>User posts will be displayed here</p>
+                    <div id="ProfilePosts"></div>
                 </div>
 
                 <div class="Column SuggestedLayout">
@@ -184,6 +139,17 @@
                 </div>
                 <button class="Button">Post</button>
             </section>
+        </div>
+        
+        <!-- Post popup -->
+        <div id="PostPopup">
+            <div class="PopupBox">
+                <textarea id="PostText" rows="5" placeholder="What's up?"></textarea>
+                <input type="file" id="PostImage" accept="image/*"></input>
+                <button type="button" class="Submit" onclick="createPost()">Post</button>
+                <button type="button" class="Submit" onclick="closePopup()">Cancel</button>
+                <p id="PostMessage"></p>
+            </div>
         </div>
     </body>
 </html

@@ -182,20 +182,77 @@ document.getElementById('ProfileUsername').textContent =
         ? '@' + sessionStorage.loggedInUsr
         : 'Please log in to see your profile';
 
+// Open and close popup
+const postPopup = document.getElementById("PostPopup");
+document.querySelectorAll(".Button").forEach(button => {
+    button.onclick = () => postPopup.style.display = "flex";
+});
+function closePopup() {
+    postPopup.style.display = "none";
+}
+
+// Show posts function
+function showPosts(container, posts) {
+    container.innerHTML = '';
+    posts.forEach(post => {
+        const card = document.createElement('div');
+        card.className = 'Post';
+
+        const name = document.createElement('p');
+        name.className = 'PostUsername';
+        name.textContent = '@' + post.username;
+
+        const text = document.createElement('p');
+        text.className = 'PostText';
+        text.textContent = post.text;
+
+        card.append(name, text);
+
+        if (post.imagePath) {
+            const image = document.createElement('img');
+            image.className = 'PostImage';
+            image.src = post.imagePath;
+            card.append(image);
+        }
+        container.append(card);
+    });
+}
+
+// Load posts funtion
+async function loadPosts() {
+    const response = await fetch('/M01095133/posts');
+    const posts = await response.json();
+
+    showPosts(document.getElementById('HomePosts'), posts);
+    showPosts(document.getElementById('ProfilePosts'),
+        posts.filter(post => post.username === sessionStorage.loggedInUsr));
+}
+loadPosts();
+
 // Create post function
 async function createPost() {
-    const formData = new FormData();
-    formData.append('text', document.getElementById('PostText').value);
+    const message = document.getElementById('PostMessage');
+    if (!sessionStorage.loggedInUsr) {
+        message.textContent = 'Please log in to post';
+        return;
+    }
 
-    const image = document.getElementById("PostImage").files[0];
+    const formData = new FormData();
+    formData.append('username', sessionStorage.loggedInUsr);
+    formData.append('text', document.getElementById('PostText').value);
+    const image = document.getElementById('PostImage').files[0];
     if (image) formData.append('myFile', image);
 
-    const response = await fetch("/M01095133/Post", {
-        method: "POST",
-        body: formData,
-    });
-
+    const response = await fetch('/M01095133/post', { method: 'POST', body: formData });
     const result = await response.json();
-    document.getElementById("PostMessage").textContent = 
-        result.success ? "Posted!" : result.error;
+
+    if (result.success) {
+        document.getElementById('PostText').value = '';
+        document.getElementById('PostImage').value = '';
+        message.textContent = '';
+        closePopup(); // Calling closePopup function
+        loadPosts(); // Calling loadPosts function
+    } else {
+        message.textContent = result.error;
+    }
 }
