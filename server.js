@@ -10,25 +10,22 @@ const app = express(); // Express module function
 app.use(fileUpload()); // For file upload
 app.use(express.json()); // For register + login
 
-app.get("/M01095133/*", (request, response) => {
-    response.sendFile("index.html", {root: "public"});
-});
 // Serve static files from 'public'
 app.use(express.static("public"));
 
 // ==== Register ====
 // Checking whether field details are invalid or pre-existing
-app.post("/M01095133/Register", async (request, response) => {
+app.post("/M01095133/register", async (request, response) => {
     const {name, email, username, password} = request.body;
     if (!name || !email || !username || !password || password.length < 8)
         return response.json({success: false, error: 'Invalid details'});
-
+    
     // Database collection
     const users = database.collection("Users");
     const existing = await users.findOne({
-        $or: [{Username: String(username)}, {email: String(email)}]
+        $or: [{username: String(username)}, {email: String(email)}]
     });
-
+    
     // If existing, process fails + error message
     if (existing)
         return response.json({success: false, error: "Username or email already exists"});
@@ -40,18 +37,30 @@ app.post("/M01095133/Register", async (request, response) => {
 });
 
 // ==== Login ====
-app.post("/M01095133/Login", async (request, response) => {
+app.post("/M01095133/login", async (request, response) => {
     const {username, password} = request.body;
     const user = await database.collection("Users").findOne({username: String(username)});
-
+    
     if (!user || !await bcrypt.compare(String(password), user.password))
-        return response.json({Success: false, error: "Incorrect username or password"});
-
+        return response.json({success: false, error: "Incorrect username or password"});
+    
     response.json({success: true, username: user.username});
+});
+
+// ==== Suggested Users ====
+app.get("/M01095133/suggested-users", async (request, response) => {
+    const users = await database.collection('Users')
+    .find({}, {projection: {_id: 0, username: 1, name: 1}})
+    .limit(6)
+    .toArray();
+    response.json(users);
 });
 
 // ==== Post ====
 
+app.get("/M01095133/*", (request, response) => {
+    response.sendFile("index.html", {root: "public"});
+});
 
 app.listen(8080); // Start app listening on port 8080
 console.log("Listening on http://localhost:8080")

@@ -32,7 +32,6 @@
             <!-- Website sections -->
             <section id="Home" class="Page">
                 <div class="Column" id="Feed">
-                    <p class="PageTitle">Home</p>
                     <!-- Dummy posts -->
                     <div class="Post">
                         <div class="PostHeader">
@@ -50,20 +49,55 @@
                             <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
                         </div>
                     </div> 
+
+                    <div class="Post">
+                        <div class="PostHeader">
+                            <img src="/../Assets/Images/sampleusericon.png" id="SampleUserIcon" alt="User Icon">
+                            <p class="PostUsername">@sampleusername</p>
+                        </div>
+                        
+                        <div class="PostBody">
+                            <p class="PostText">This is my first post.</p>
+                            <img src="https://i.pinimg.com/1200x/b6/e8/38/b6e838afade8c146ec4073d36f52ec0f.jpg" class="PostImage" alt="Post Image">
+                        </div>
+                        
+                        <div class="PostFooter">
+                            <img src="/../Assets/Images/LikePostButton.svg" id="LikeButton">
+                            <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
+                        </div>
+                    </div>
+
+                    <div class="Post">
+                        <div class="PostHeader">
+                            <img src="/../Assets/Images/sampleusericon.png" id="SampleUserIcon" alt="User Icon">
+                            <p class="PostUsername">@sampleusername</p>
+                        </div>
+                        
+                        <div class="PostBody">
+                            <p class="PostText">This is my first post.</p>
+                            <img src="https://i.pinimg.com/1200x/b6/e8/38/b6e838afade8c146ec4073d36f52ec0f.jpg" class="PostImage" alt="Post Image">
+                        </div>
+                        
+                        <div class="PostFooter">
+                            <img src="/../Assets/Images/LikePostButton.svg" id="LikeButton">
+                            <img src="/../Assets/Images/CommentButton.svg" id="CommentButton">
+                        </div>
+                    </div>
                 </div> 
                 
-                <div id="SuggestedLayout" class="Column">
+                <div class="Column SuggestedLayout">
                     <div class="SuggestedUsers">
                         <p>Suggested Users</p>
-                        <ul>
-                            <li>@user1</li>
-                            <li>@user2</li>
-                            <li>@user3</li>
-                            <li>@user4</li>
-                        </ul>
+                        <ul class="SuggestedList"></ul>
                     </div>
+
+                    <button class="Button">Post</button>
+                    
+                    <footer>
+                        <p>Share your art with the world</p>
+                        <p>&copy; 2026 Artify · CST2120 coursework project</p>
+                    </footer>
                 </div>
-                <button class="Button">Post</button>
             </section>
                 
             <section id="Notifications" class="Page">
@@ -72,16 +106,16 @@
                     <p>Notifications will be displayed here</p>
                 </div>
 
-                <div id="SuggestedLayout" class="Column">
+                <div class="Column SuggestedLayout">
                     <div class="SuggestedUsers">
                         <p>Suggested Users</p>
-                        <li>
-                            <ul>@user1</ul>
-                            <ul>@user2</ul>
-                            <ul>@user3</ul>
-                            <ul>@user4</ul>
-                        </li>
+                        <ul class="SuggestedList"></ul>
                     </div>
+
+                    <footer>
+                        <p>Share your art with the world</p>
+                        <p>&copy; 2026 Artify · CST2120 coursework project</p>
+                    </footer>
                 </div>
                 <button class="Button">Post</button>
             </section>
@@ -126,31 +160,30 @@
 
                         <p class="Result" id="ResultLogin"></p>
                         <button type="button" class="Submit" onclick="processLogin()">Submit</button>
-                        <p id="NoAccount">Want to join our community? Register <a href="#Register">here!</a></p>
+                        <p id="NoAccount">Want to join our community? Register <a href="/M01095133/Register">here!</a></p>
                     </form>
                 </div>
             </section>
 
             <section id="Profile" class="Page">
-                <p>Profile</p>
-                <div class="Column" id="UserPosts">
+                <div id="UserPofile" class="Column">
+                    <p class="PageTitle" id="ProfileUsername"></p>
                     <p>User posts will be displayed here</p>
                 </div>
 
-                <div id="SuggestedLayout" class="Column">
+                <div class="Column SuggestedLayout">
                     <div class="SuggestedUsers">
                         <p>Suggested Users</p>
-                        <li>
-                            <ul>@user1</ul>
-                            <ul>@user2</ul>
-                            <ul>@user3</ul>
-                            <ul>@user4</ul>
-                        </li>
+                        <ul class="SuggestedList"></ul>
                     </div>
+
+                    <footer>
+                        <p>Share your art with the world</p>
+                        <p>&copy; 2026 Artify · CST2120 coursework project</p>
+                    </footer>
                 </div>
                 <button class="Button">Post</button>
             </section>
-
         </div>
     </body>
 </html

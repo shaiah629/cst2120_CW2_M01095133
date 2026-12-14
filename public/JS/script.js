@@ -116,7 +116,7 @@ function processRegister() {
 // Store user function
 async function storeUser() {
     // Sends registration details to server and waits for an answer
-    const response = await fetch('/M01095133/Register', {
+    const response = await fetch('/M01095133/register', {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
@@ -136,7 +136,7 @@ async function storeUser() {
 
 // Process login function
 async function processLogin() {
-    const response = await fetch('/M01095133/Login', {
+    const response = await fetch('/M01095133/login', {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
@@ -154,6 +154,33 @@ async function processLogin() {
         document.getElementById("PasswordErrorLogin").textContent = result.error;
     }
 }
+
+// Load suggested users function
+async function loadSuggestedUsers() {
+    const response = await fetch("/M01095133/suggested-users");
+    const users = await response.json();
+    const lists = document.querySelectorAll('.SuggestedList');
+    console.log('Users:', users.length, 'Lists found:', lists.length);
+
+    lists.forEach(list => {
+        list.innerHTML = "";
+        users
+            .filter(user => user.username !== sessionStorage.loggedInUsr) // Hides logged in user from list
+            .slice(0, 5)
+            .forEach(user => {
+                const item = document.createElement('li');
+                item.textContent = user.username;
+                list.appendChild(item);
+            });
+    });
+}
+loadSuggestedUsers();
+
+// Display username in profile
+document.getElementById('ProfileUsername').textContent =
+    sessionStorage.loggedInUsr
+        ? '@' + sessionStorage.loggedInUsr
+        : 'Please log in to see your profile';
 
 // Create post function
 async function createPost() {
