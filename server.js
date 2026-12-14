@@ -3,8 +3,8 @@
 // ==== Imports ====
 import express from 'express';
 import './connection.js';
-import bcrypt from 'bcrypt'; // install
-import fileUpload from 'express-fileupload'; // install
+import bcrypt from 'bcrypt';
+import fileUpload from 'express-fileupload';
 
 const app = express(); // Express module function
 app.use(fileUpload()); // For file upload
