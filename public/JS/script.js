@@ -29,7 +29,6 @@ function showPage() {
 showPage();
 console.log("script loaded"); // Remove later
 
-
 // Process register function
 function processRegister() {
     const nameRegister = document.getElementById("NameRegister");
@@ -61,7 +60,6 @@ function processRegister() {
 
     // Register validation
     let valid = true;
-
     if (name === "") {
         nameError.innerHTML = "Name cannot be empty.";
         valid = false;
@@ -70,17 +68,14 @@ function processRegister() {
         nameError.innerHTML = "Invalid name.";
         valid = false;
     }
-
     if (username === "") {
         usernameErrorRegister.innerHTML = "Username cannot be empty.";
         valid = false;
     }
-
     else if (!usernameRegex.test(username)) {
         usernameErrorRegister.innerHTML = "Invalid username.";
         valid = false;
     }
-
     if (email === "") {
         emailError.innerHTML = "Email cannot be empty.";
         valid = false;
@@ -89,7 +84,6 @@ function processRegister() {
         emailError.innerHTML = "Invalid email."
         valid = false;
     }
-
     if (passwordR === "") {
         passwordErrorRegister.innerHTML = "Password cannot be empty.";
         valid = false;
@@ -120,92 +114,62 @@ function processRegister() {
     storeUser();
 }
 
-// Storing register to local storage
-function storeUser() {
-    let usrObject = {};
-    usrObject.name = NameRegister.value;
-    usrObject.email = EmailRegister.value;
-    usrObject.username = UsernameRegister.value;
-    usrObject.passwordR = PasswordRegister.value;
-
-    let valid = true;
-
-    if (localStorage.getItem(usrObject.username) !== null) {
-        UsernameErrorRegister.innerHTML = "Username already exists.";
-
-        valid = false;
-    }
-
-    // Check every stored user and see if email input is already in use
-    for (let i = 0; i < localStorage.length; i++)  { // Start at 0 add 1 each loop
-        let key = localStorage.key(i); // Gets name of key in position i
-        try {
-            // Convert JSON back to string
-            let user =
-                JSON.parse(localStorage[key]);
-            // Compare emails
-            if (user.email === usrObject.email) {
-                EmailErrorRegister.innerHTML = "Email already exists.";
-                valid = false;
-            }
-        }
-        catch(error) {
-            continue;
-        }
-    }
-    if (!valid) {
-        return;
-    }
-
-    localStorage[usrObject.username] =
-        JSON.stringify(usrObject);
-
-    document.getElementById("ResultRegister").innerHTML = "<b>Success! Redirecting to login...</b>";
-    setTimeout(function() {
-        window.location.href = "/index.html/M01095133/Login";
-    }, 2000); // On register submit redirect to login page after 2 seconds
+// Store user function
+async function storeUser() {
+    // Sends registration details to server and waits for an answer
+    const response = await fetch('/M01095133/Register', {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            name: document.getElementById("NameRegister").value,
+            email: document.getElementById("EmailRegister").value,
+            username: document.getElementById("UsernameRegister").value,
+            password: document.getElementById("PasswordRegister").value
+        })
+    });
+    // Redirect to login in 2 seconds when registration is successful
+    const result = await response.json();
+    document.getElementById("ResultRegister").textContent =
+        result.success ? "Success! Redirecting to Login..." : result.error;
+    if (result.success)
+        setTimeout(() => location.href = "/index.html/M01095133/Login", 2000);
 }
 
-function processLogin() {
+// Process login function
+async function processLogin() {
+    const response = await fetch('/M01095133/Login', {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            username: document.getElementById("UsernameLogin").value,
+            password: document.getElementById("PasswordLogin").value
+        })
+    });
+    const result = await response.json();
 
-    const usernameLogin = document.getElementById("UsernameLogin");
-    const passwordLogin = document.getElementById("PasswordLogin");
+    if (result.success) {
+        sessionStorage.loggedInUsr = result.username;
+        locaation.href = 'index.html/M01095133/Home';
+    } 
+    else {
+        document.getElementById("PasswordErrorLogin").textContent = result.error;
+    }
+}
 
-    // extracting data from the input
-    const username = usernameLogin.value;
-    const passwordL = passwordLogin.value;
+// Create post function
+async function createPost() {
+    const formData = new FormData();
+    formData.append('text', document.getElementById('PostText').value);
 
-    let usernameErrorLogin = document.getElementById("UsernameErrorLogin");
-    let passwordErrorLogin = document.getElementById("PasswordErrorLogin");
+    const image = document.getElementById("PostImage").files[0];
+    if (image) formData.append('myFile', image);
 
-    // login validation
-    let valid = true;
-    if (username === "") {
-        usernameErrorLogin.innerHTML = "Please enter username.";
-        valid = false;
-    }
-    else if (localStorage[username] === undefined) {
-        usernameErrorLogin.innerHTML = "User does not exist.";
-        valid = false;
-    }
-    if (passwordL === "") {
-        passwordErrorLogin.innerHTML = "Please enter password";
-        valid = false;
-    }
-    if(!valid) {
-        return;
-    }
+    const response = await fetch("/M01095133/Post", {
+        method: "POST",
+        body: formData,
+    });
 
-    let usrObject = JSON.parse(localStorage[username]);
-    if(passwordL === usrObject.passwordR){
-        sessionStorage.loggedInUsr = usrObject.username;
-        setTimeout(function() {
-        window.location.href = "/index.html/M01095133/Home";
-        }, 2000); // On login submit redirect to home page after 2 seconds
-    }
-
-    else{
-        passwordErrorLogin.innerHTML = "Password is incorrect.";
-        valid = false;
-    }
+    const result = await response.json();
+    document.getElementById("PostMessage").textContent = 
+        result.success ? "Posted!" : result.error;
 }
