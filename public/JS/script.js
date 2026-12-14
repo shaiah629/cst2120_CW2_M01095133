@@ -6,10 +6,9 @@ function checkLogin() {
     const registerLink = document.getElementById("RegisterLink");
     const loginLink = document.getElementById("LoginLink");
 
-    // Session storage for now, connect to database later...
     if (sessionStorage.loggedInUsr) {
         registerLink.textContent = "Profile";
-        registerLink.href = "/index.html/M01095133/Profile";
+        registerLink.href = "/M01095133/Profile";
 
         loginLink.textContent = "Log-out";
         loginLink.onclick = function() {
@@ -20,7 +19,7 @@ function checkLogin() {
 
 // Show page function
 function showPage() {
-    const id = location.pathname.split("/")[3] || "Home"; // Default page is home 
+    const id = location.pathname.split("/")[2] || "Home"; // Default page is home 
     document.querySelectorAll(".Page").forEach(page => {
         page.classList.toggle("Active", page.id === id);
     });
@@ -132,7 +131,7 @@ async function storeUser() {
     document.getElementById("ResultRegister").textContent =
         result.success ? "Success! Redirecting to Login..." : result.error;
     if (result.success)
-        setTimeout(() => location.href = "/index.html/M01095133/Login", 2000);
+        setTimeout(() => location.href = "/M01095133/Login", 2000);
 }
 
 // Process login function
@@ -149,7 +148,7 @@ async function processLogin() {
 
     if (result.success) {
         sessionStorage.loggedInUsr = result.username;
-        locaation.href = 'index.html/M01095133/Home';
+        location.href = "/M01095133/Home";
     } 
     else {
         document.getElementById("PasswordErrorLogin").textContent = result.error;

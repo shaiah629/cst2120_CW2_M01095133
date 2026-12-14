@@ -2,7 +2,7 @@
 
 // ==== Imports ====
 import express from 'express';
-import './connection.js';
+import {database} from './connection.js';
 import bcrypt from 'bcrypt';
 import fileUpload from 'express-fileupload';
 
@@ -10,7 +10,7 @@ const app = express(); // Express module function
 app.use(fileUpload()); // For file upload
 app.use(express.json()); // For register + login
 
-app.get("/index.html/*", (request, response) => {
+app.get("/M01095133/*", (request, response) => {
     response.sendFile("index.html", {root: "public"});
 });
 // Serve static files from 'public'
@@ -24,7 +24,7 @@ app.post("/M01095133/Register", async (request, response) => {
         return response.json({success: false, error: 'Invalid details'});
 
     // Database collection
-    const users = database.collection('Users');
+    const users = database.collection("Users");
     const existing = await users.findOne({
         $or: [{Username: String(username)}, {email: String(email)}]
     });
@@ -45,7 +45,7 @@ app.post("/M01095133/Login", async (request, response) => {
     const user = await database.collection("Users").findOne({username: String(username)});
 
     if (!user || !await bcrypt.compare(String(password), user.password))
-        return response.json({Success: false, error: "Inccorect username or password"});
+        return response.json({Success: false, error: "Incorrect username or password"});
 
     response.json({success: true, username: user.username});
 });
