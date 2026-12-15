@@ -14,7 +14,7 @@ app.use(express.json()); // For register + login
 // Serve static files from 'public'
 app.use(express.static("public"));
 
-// ==== Register ====
+// Register
 // Checking whether field details are invalid or pre-existing
 app.post("/M01095133/register", async (request, response) => {
     const {name, email, username, password} = request.body;
@@ -37,7 +37,7 @@ app.post("/M01095133/register", async (request, response) => {
     response.json({success: true});
 });
 
-// ==== Login ====
+// Login
 app.post("/M01095133/login", async (request, response) => {
     const {username, password} = request.body;
     const user = await database.collection("Users").findOne({username: String(username)});
@@ -48,7 +48,7 @@ app.post("/M01095133/login", async (request, response) => {
     response.json({success: true, username: user.username});
 });
 
-// ==== Suggested Users ====
+// Suggested users
 app.get("/M01095133/suggested-users", async (request, response) => {
     const users = await database.collection('Users')
     .find({}, {projection: {_id: 0, username: 1, name: 1}})
@@ -57,12 +57,13 @@ app.get("/M01095133/suggested-users", async (request, response) => {
     response.json(users);
 });
 
-// ==== Post ====
+// Post
 app.post("/M01095133/post", async (request, response) => {
     const username = request.body?.username;
     const text = (request.body?.text || "").trim();
     const image = request.files?.myFile;
 
+    // No text or image gives error message
     if (!username || (!text && !image))
         return response.json({success: false, error: "Write something or attach an image first!"});
     if (image && !image.mimetype.startsWith("image/"))
@@ -84,7 +85,7 @@ app.post("/M01095133/post", async (request, response) => {
     }
 });
 
-// ==== Get Posts ====
+// Get posts
 app.get('/M01095133/posts', async (request, response) => {
     const posts = await database.collection('Posts')
         .find({}, { projection: { _id: 0 } })
@@ -93,11 +94,11 @@ app.get('/M01095133/posts', async (request, response) => {
     response.json(posts);
 });
 
-// ==== Pages ====
+// Pages
 app.get('/M01095133/*', (request, response) => {
     response.sendFile('index.html', { root: 'public' });
 });
 
-// ==== Start Server ====
+// Start server
 app.listen(8080);
 console.log('Listening on http://localhost:8080');

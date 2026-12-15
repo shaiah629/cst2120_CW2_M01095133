@@ -266,8 +266,12 @@ footer {
     text-align: center;
 }
 
+/* Post formatting */
 
-/* Dummy post formatting */
+#ProfilePosts {
+    margin-top: 20px;
+}
+
 .Post {
     border-style: solid;
     border-radius: 30px;

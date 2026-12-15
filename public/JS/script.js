@@ -26,7 +26,6 @@ function showPage() {
 }
 // Runs showpage()
 showPage();
-console.log("script loaded"); // Remove later
 
 // Process register function
 function processRegister() {
@@ -126,16 +125,17 @@ async function storeUser() {
             password: document.getElementById("PasswordRegister").value
         })
     });
-    // Redirect to login in 2 seconds when registration is successful
     const result = await response.json();
     document.getElementById("ResultRegister").textContent =
-        result.success ? "Success! Redirecting to Login..." : result.error;
+    result.success ? "Success! Redirecting to Login..." : result.error;
+    // Redirect to login in 2 seconds when registration is successful
     if (result.success)
         setTimeout(() => location.href = "/M01095133/Login", 2000);
 }
 
 // Process login function
 async function processLogin() {
+    // Sends login datails to server and waits for an answer
     const response = await fetch('/M01095133/login', {
         method: "POST",
         headers: {"Content-Type": "application/json"},
@@ -145,7 +145,7 @@ async function processLogin() {
         })
     });
     const result = await response.json();
-
+    // Redirect to home page if login is successful
     if (result.success) {
         sessionStorage.loggedInUsr = result.username;
         location.href = "/M01095133/Home";
@@ -218,7 +218,7 @@ function showPosts(container, posts) {
     });
 }
 
-// Load posts funtion
+// Load posts function
 async function loadPosts() {
     const response = await fetch('/M01095133/posts');
     const posts = await response.json();
