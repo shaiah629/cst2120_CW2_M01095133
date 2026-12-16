@@ -1,7 +1,8 @@
 'use-strict';
 
-// ==== Imports ====
+// Imports
 import express from 'express';
+import { ObjectId } from 'mongodb';
 import {database} from './connection.js';
 import bcrypt from 'bcrypt';
 import fileUpload from 'express-fileupload';
@@ -77,7 +78,7 @@ app.post("/M01095133/post", async (request, response) => {
             imagePath = "/Uploads/" + fileName;
         }
         await database.collection('Posts')
-            .insertOne({username, text, imagePath, createdAt: new Date()});
+            .insertOne({username, text, imagePath, likes: [], comments: [], createdAt: new Date()});
             response.json({success: true});
     }   catch (error) {
         console.error(error);
@@ -88,10 +89,52 @@ app.post("/M01095133/post", async (request, response) => {
 // Get posts
 app.get('/M01095133/posts', async (request, response) => {
     const posts = await database.collection('Posts')
-        .find({}, { projection: { _id: 0 } })
+        .find()
         .sort({ createdAt: -1 }) // Newest posts first
         .toArray();
     response.json(posts);
+});
+
+// Like and unlike
+app.post("/M01095133/like", async (request, response) => {
+    // Pulls post id and username 
+    const {postId} = request.body;
+    const username = String(request.body.username || "");
+    // If username or post is invalid, return error message
+    if (!username || !ObjectId.isValid(postId))
+        return response.json({success: false, error: "Invalid request"});
+
+    // Taking database collection and post id
+    const posts = database.collection("Posts");
+    const id = new ObjectId(postId);
+    // Looking for post id, if not found return error message
+    const post = await posts.findOne({_id: id});
+    if (!post)
+        return response.json({success: false, error: "Post not found"});
+
+    // Already liked list, checks for username
+    const alreadyLiked = (post.likes || []).includes(username);
+    await posts.updateOne({_id: id},
+        alreadyLiked ? {$pull: {likes: username}}
+                     : {$addToSet: {likes: username}});
+    response.json({success: true});
+});
+
+// Comment
+app.post("/M01095133/comment", async (request, response) => {
+    // Pulls post id and username
+    const {postId} = request.body;
+    const username = String(request.body.username || "");
+    const text = String(request.body.text || "").trim();
+    // If username, text, post id is not valid, return error messsage
+    if (!username || !text || !ObjectId.isValid(postId))
+        return response.json({success: false, error: "Write a comment first!"});
+
+    // Database collection
+    await database.collection("Posts").updateOne(
+        {_id: new ObjectId(postId)},
+        {$push: {comments: {username, text, createdAt: new Date()}}});
+    response.json({success: true});
 });
 
 // Pages

@@ -33,6 +33,7 @@
              <!-- Home page -->
             <section id="Home" class="Page">
                 <div class="Column" id="Feed">
+                    <!-- Home page posts -->
                     <div id="HomePosts"></div>
                 </div> 
                 
@@ -147,9 +148,24 @@
             <div class="PopupBox">
                 <textarea id="PostText" rows="5" placeholder="What's up?"></textarea>
                 <input type="file" id="PostImage" accept="image/*"></input>
-                <button type="button" class="Submit" onclick="createPost()">Post</button>
-                <button type="button" class="Submit" onclick="closePopup()">Cancel</button>
                 <p id="PostMessage"></p>
+                <div class="PopupButtons">
+                    <button type="button" class="Submit" onclick="createPost()">Post</button>
+                    <button type="button" class="Submit" onclick="closePopup()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comment Popup -->
+         <div id="CommentPopup">
+            <div class="PopupBox">
+                <h3>Write a comment</h3>
+                <textarea id="CommentText" rows="4" maxlength="300" placeholder="Write a comment..."></textarea>
+                <p id="CommentMessage"></p>
+                <div class="PopupButtons">
+                    <button type="button" class="Submit" onclick="submitComment()">Comment</button>
+                    <button type="button" class="Submit" onclick="closeCommentPopup()">Cancel</button>
+                </div>
             </div>
         </div>
     </body>

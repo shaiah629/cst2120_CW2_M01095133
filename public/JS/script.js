@@ -136,7 +136,7 @@ async function storeUser() {
 // Process login function
 async function processLogin() {
     // Sends login datails to server and waits for an answer
-    const response = await fetch('/M01095133/login', {
+    const response = await fetch("/M01095133/login", {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({
@@ -159,8 +159,8 @@ async function processLogin() {
 async function loadSuggestedUsers() {
     const response = await fetch("/M01095133/suggested-users");
     const users = await response.json();
-    const lists = document.querySelectorAll('.SuggestedList');
-    console.log('Users:', users.length, 'Lists found:', lists.length);
+    const lists = document.querySelectorAll(".SuggestedList");
+    console.log("Users:", users.length, "Lists found:", lists.length);
 
     lists.forEach(list => {
         list.innerHTML = "";
@@ -168,7 +168,7 @@ async function loadSuggestedUsers() {
             .filter(user => user.username !== sessionStorage.loggedInUsr) // Hides logged in user from list
             .slice(0, 5)
             .forEach(user => {
-                const item = document.createElement('li');
+                const item = document.createElement("li");
                 item.textContent = user.username;
                 list.appendChild(item);
             });
@@ -177,12 +177,12 @@ async function loadSuggestedUsers() {
 loadSuggestedUsers();
 
 // Display username in profile
-document.getElementById('ProfileUsername').textContent =
+document.getElementById("ProfileUsername").textContent =
     sessionStorage.loggedInUsr
-        ? '@' + sessionStorage.loggedInUsr
-        : 'Please log in to see your profile';
+        ? "@" + sessionStorage.loggedInUsr
+        : "Please log in to see your profile";
 
-// Open and close popup
+// Open and close post popup
 const postPopup = document.getElementById("PostPopup");
 document.querySelectorAll(".Button").forEach(button => {
     button.onclick = () => postPopup.style.display = "flex";
@@ -191,29 +191,139 @@ function closePopup() {
     postPopup.style.display = "none";
 }
 
+// Comment popup function
+let commentPostId = null; // Remembers which post the comment is for
+function openCommentPopup(postId) {
+    commentPostId = postId;
+    document.getElementById("CommentPopup").style.display = "flex";
+}
+
+// Close comment popup function 
+function closeCommentPopup() {
+    document.getElementById("CommentPopup").style.display = "none";
+    document.getElementById("CommentText").value = "";
+    document.getElementById("CommentMessage").textContent = "";
+}
+
+// Submit comment function
+async function submitComment() {
+    console.log('Box value:', document.getElementById('CommentText').value);
+    const message = document.getElementById("CommentMessage");
+    const text = document.getElementById("CommentText").value.trim();
+    if (!text) {
+        message.textContent = "Write something first!";
+        return;
+    }
+
+    const response = await fetch("/M01095133/comment", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({postId: commentPostId, text: text, username: sessionStorage.loggedInUsr})
+    });
+    const result = await response.json();
+    console.log(result);
+
+    if (result.success) {
+        closeCommentPopup();
+        loadPosts();  
+    }
+    else {
+        message.textContent = result.error;
+    }
+}
+
 // Show posts function
 function showPosts(container, posts) {
-    container.innerHTML = '';
+    container.innerHTML = "";
+    // Post layout
     posts.forEach(post => {
-        const card = document.createElement('div');
-        card.className = 'Post';
+        const card = document.createElement("div");
+        card.className = "Post";
 
-        const name = document.createElement('p');
-        name.className = 'PostUsername';
-        name.textContent = '@' + post.username;
+        const name = document.createElement("p");
+        name.className = "PostUsername";
+        name.textContent = "@" + post.username;
 
-        const text = document.createElement('p');
-        text.className = 'PostText';
+        const text = document.createElement("p");
+        text.className = "PostText";
         text.textContent = post.text;
 
         card.append(name, text);
 
         if (post.imagePath) {
-            const image = document.createElement('img');
-            image.className = 'PostImage';
+            const image = document.createElement("img");
+            image.className = "PostImage";
             image.src = post.imagePath;
             card.append(image);
         }
+
+        // Post interactions
+        // Likes
+        const likes = Array.isArray(post.likes) ? post.likes : [];
+        const liked = likes.includes(sessionStorage.loggedInUsr);
+
+        const likeButton = document.createElement("img");
+        likeButton.className = "LikeButton";
+        likeButton.alt = "Like";
+        likeButton.src = liked
+            ? "/Assets/Images/LikedPostButton.svg"
+            : "/Assets/Images/LikePostButton.svg";
+
+        // Like on click
+        likeButton.onclick = async () => {
+            if (!sessionStorage.loggedInUsr) return;
+
+            await fetch("/M01095133/like", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({postId: post._id, username: sessionStorage.loggedInUsr})
+            });
+            loadPosts();
+        };
+        // Like Count
+        const likeCount = document.createElement("span");
+        likeCount.textContent = likes.length;
+
+        // Comments
+        const commentButton = document.createElement('img');
+        commentButton.className = "CommentButton";
+        commentButton.alt = "Comment";
+        commentButton.src = "/Assets/Images/CommentButton.svg";
+
+        // Comment on click
+        commentButton.onclick = () => {
+            if (!sessionStorage.loggedInUsr) return;
+            openCommentPopup(post._id);
+        };
+
+        // Comment count
+        const commentCount = document.createElement("span");
+        commentCount.textContent = (post.comments || []).length;
+
+        const footer = document.createElement("div");
+        footer.className = "PostFooter";
+        footer.append(likeButton, likeCount, commentButton, commentCount);
+        card.append(footer);
+
+        const commentList = document.createElement('div');
+        commentList.className = "CommentList";
+
+        (post.comments || []).forEach(comment => {
+            const line = document.createElement("p");
+            line.className = "CommentLine";
+
+            if (typeof comment === "string") {
+                line.textContent = comment;
+            }
+            else {
+                const author = document.createElement("span");
+                author.className = "CommentUsername";
+                author.textContent = "@" + comment.username;
+                line.append(author, ": " + comment.text);            
+            }
+            commentList.append(line);
+        });
+        card.append(commentList);
         container.append(card);
     });
 }

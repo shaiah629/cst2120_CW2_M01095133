@@ -35,8 +35,8 @@ body {
 
 .Column.SuggestedLayout {
     display: flex;
-    flex-direction: column;     /* needed for the footer */
-    box-sizing: border-box;     /* keeps padding inside the height */
+    flex-direction: column; /* needed for the footer */
+    box-sizing: border-box; /* keeps padding inside the height */
     position: sticky;
     top: 72px;
     align-self: start;
@@ -296,6 +296,8 @@ footer {
 }
 
 .PostFooter {
+    align-items: center;
+    margin-bottom: 20px;
     display: flex;
     gap: 20px;
 }
@@ -303,6 +305,14 @@ footer {
 .PostFooter img {
     height: auto;
     width: 30px;
+}
+
+/* Post footer button formatting */
+.LikeButton,
+.CommentButton {
+    width: 10px;
+    height: auto;
+    cursor: pointer;
 }
 
 .PostText {
@@ -317,16 +327,19 @@ footer {
     margin-bottom: 20px;
 }
 
-#PostPopup {
-    display: none;                     /* hidden until Post is clicked */
+/* Popup formatting */
+#PostPopup,
+#CommentPopup {
+    display: none; /* hidden until Post is clicked */
     position: fixed;
-    inset: 0;                          /* covers the whole screen */
-    background: rgba(0, 0, 0, 0.5);  /* dims the page */
+    inset: 0; /* covers the whole screen */
+    background: rgba(0, 0, 0, 0.5); /* dims the page */
     justify-content: center;
     align-items: center;
-    z-index: 200;                      /* above the nav */
+    z-index: 200; /* above the nav */
 }
 
+/* Popup box formatting */
 .PopupBox {
     display: flex;
     flex-direction: column;
@@ -337,3 +350,31 @@ footer {
     background: white;
     border-radius: 20px;
 }
+
+/* Popup box text area formatting */
+.PopupBox textarea {
+    width: 100%;
+    box-sizing: border-box; /* keeps the padding inside the width */
+    padding: 12px; /* space between text and border */
+    border: 1.5px solid #dddddd;
+    border-radius: 12px;
+    resize: none; /* stops it being dragged bigger */
+}
+
+/* Popup buttons formatting */
+.PopupButtons {
+    display: flex;
+    justify-content: center;
+    gap: 100px;
+}
+
+.CommentList {
+    display: flex;
+    flex-direction: column;
+    margin-top: 10px;
+}
+
+.CommentUsername {
+    font-weight: bold;
+}
+
