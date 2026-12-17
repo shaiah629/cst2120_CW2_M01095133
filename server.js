@@ -7,6 +7,7 @@ import {database} from './connection.js';
 import bcrypt from 'bcrypt';
 import fileUpload from 'express-fileupload';
 import { v4 as uuidv4 }  from 'uuid';
+import { generateArtPrompt } from './ai-integration.js';
 
 const app = express(); // Express module function
 app.use(fileUpload()); // For file upload
@@ -283,6 +284,28 @@ app.get('/M01095133/follow-stats', async (request, response) => {
         followers: await follows.countDocuments({following: username}),
         following: await follows.countDocuments({follower: username})
     });
+});
+
+// Daily art prompt
+app.get("/M01095133/daily-prompt", async (request, response) => {
+    try {
+        const today = new Date().toISOString().slice(0, 10);
+        const prompts = database.collection("Prompts");
+
+        // If already generated, send the saved prompt
+        const saved = await prompts.findOne({date: today});
+        if (saved)
+            return response.json({prompt: saved.prompt});
+
+        // Otherwise, ask AI once then save it
+        const prompt = await generateArtPrompt();
+        await prompts.insertOne({date: today, prompt, createdAt: new Date()});
+        response.json({prompt});
+    }
+    catch (error) {
+        console.error(error);
+        response.json({prompt: "No prompt available right now. Check again later!"});
+    }
 });
 
 // Pages

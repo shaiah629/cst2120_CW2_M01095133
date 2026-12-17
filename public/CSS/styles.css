@@ -484,3 +484,16 @@ footer {
 #ProfileStats {
     padding-bottom: 20px
 }
+
+/* Daily prompt formatting + styling */
+.PromptBox {
+    margin-top: 20px;
+    padding: 20px;
+    border: 3px solid #dddddd;
+    border-radius: 20px;
+}
+
+.PromptTitle {
+    font-weight: bold;
+    margin-bottom: 10px;
+}

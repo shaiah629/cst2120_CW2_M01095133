@@ -611,3 +611,14 @@ document.addEventListener("click", (event) => {
     if (!event.target.closest("#SearchForm"))
         document.getElementById("SearchResults").innerHTML = "";
 });
+
+// Load daily prompt function
+async function loadDailyPrompt() {
+    const response = await fetch("/M01095133/dailt-prompt");
+    const result = await response.json();
+
+    document.querySelectorAll(".DailyPrompt").forEach(element => {
+        element.textContent = result.prompt;
+    });
+}
+loadDailyPrompt();
