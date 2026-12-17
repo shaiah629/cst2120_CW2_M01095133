@@ -117,7 +117,7 @@ footer {
     width: 30vw; /* Sizes search bar to 30% of browser window width */
     font-size: 12px;
     border-style: solid;
-    border-width: 3px;
+    border-width: 1.5px;
     border-radius: 30px;
     border-color: #dddddd;
 }
@@ -211,6 +211,10 @@ footer {
 .SuggestedList {
     list-style: none;
     padding: 0px;
+}
+
+.SuggestedList .ProfileLink {
+    font-weight: normal;
 }
 
 .SuggestedList li {
@@ -413,7 +417,10 @@ footer {
     margin-top: 10px;
 }
 
+/* Username links styling */
+.ProfileLink,
 .CommentUsername {
+    text-decoration: none;
     font-weight: bold;
 }
 

@@ -27,6 +27,19 @@ function showPage() {
 // Runs showpage()
 showPage();
 
+function profileLink(username, className) {
+    const link = document.createElement('a');
+    link.href = '/M01095133/Profile/' + encodeURIComponent(username);
+    link.textContent = '@' + username;
+    link.className = className || 'ProfileLink';
+    return link;
+}
+
+// Whose profile is being viewed
+const profileUser = location.pathname.split('/')[3]
+    ? decodeURIComponent(location.pathname.split('/')[3])
+    : sessionStorage.loggedInUsr;
+
 // Process register function
 function processRegister() {
     const nameRegister = document.getElementById("NameRegister");
@@ -187,10 +200,11 @@ searchBar.addEventListener("keydown", async (event) => {
     // Loops over each matching user, creates p item and adds to results box
     users.forEach(user => {
         const item = document.createElement("p");
-        item.textContent = "@" + user.username;
+        item.append(profileLink(user.username));
         results.append(item);
     });
 });
+
 
 // Load suggested users function
 async function loadSuggestedUsers() {
@@ -224,8 +238,7 @@ async function loadSuggestedUsers() {
 
                 // Creates span item, puts username inside of it
                 const name = document.createElement('span');
-                name.textContent = user.username;
-                item.append(name);
+                item.append(profileLink(user.username));
 
                 // Only logged in users gets follow button, when logged out only usernames are displayed
                 if (me) {
@@ -269,20 +282,18 @@ loadSuggestedUsers();
 // Load follow stats function
 async function loadFollowStats() {
     const stats = document.getElementById('ProfileStats');
-    if (!sessionStorage.loggedInUsr) return;
+    if (!profileUser) return;
 
     const response = await fetch('/M01095133/follow-stats?username='
-        + encodeURIComponent(sessionStorage.loggedInUsr));
+        + encodeURIComponent(profileUser));
     const result = await response.json();
     stats.textContent = result.followers + ' followers · ' + result.following + ' following';
 }
 loadFollowStats();
 
 // Display username in profile
-document.getElementById("ProfileUsername").textContent =
-    sessionStorage.loggedInUsr
-        ? "@" + sessionStorage.loggedInUsr
-        : "Please log in to see your profile";
+document.getElementById('ProfileUsername').textContent =
+    profileUser ? '@' + profileUser : 'Please log in to see your profile';
 
 // Open and close post popup
 const postPopup = document.getElementById("PostPopup");
@@ -337,6 +348,12 @@ async function submitComment() {
 // Show posts function
 function showPosts(container, posts) {
     container.innerHTML = "";
+    
+    if (posts.length === 0) {
+        container.textContent = 'No posts yet';
+        return;
+    }
+
     // Post layout
     posts.forEach(post => {
         const card = document.createElement("div");
@@ -344,7 +361,7 @@ function showPosts(container, posts) {
 
         const name = document.createElement("p");
         name.className = "PostUsername";
-        name.textContent = "@" + post.username;
+        name.append(profileLink(post.username));
 
         const text = document.createElement("p");
         text.className = "PostText";
@@ -426,9 +443,7 @@ function showPosts(container, posts) {
             }
             // Handles new comments and are saved as objects
             else {
-                const author = document.createElement("span");
-                author.className = "CommentUsername";
-                author.textContent = "@" + comment.username;
+                const author = profileLink(comment.username, 'CommentUsername');
                 line.append(author, ": " + comment.text);            
             }
             commentList.append(line);
@@ -447,8 +462,8 @@ async function loadPosts() {
     showPosts(document.getElementById('HomePosts'), posts);
     showPosts(document.getElementById('ProfilePosts'),
         // Posts in user profile should belong to logged in user
-        posts.filter(post => post.username === sessionStorage.loggedInUsr));
-}
+        posts.filter(post => post.username === profileUser)
+)};
 loadPosts(); // Calling loadPosts()
 
 // Create post function
@@ -518,9 +533,7 @@ async function loadNotifications() {
         const item = document.createElement('p');
         item.className = 'NotificationItem';
 
-        const author = document.createElement('span');
-        author.className = 'CommentUsername';
-        author.textContent = '@' + note.from;
+        const author = profileLink(note.from, 'CommentUsername');
 
         item.append(author, messages[note.type] || ' interacted with you');
         list.append(item);          // this line puts it on the page
