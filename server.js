@@ -157,33 +157,46 @@ app.post("/M01095133/comment", async (request, response) => {
 
 // Get notifications
 app.get("/M01095133/get-notifications", async (request, response) => {
+    // reads ?username= part of the address
+    // String() makes it text, no username displays with an empty string
     const username = String(request.query.username || "");
     if(!username)
         return response.json([]);
 
+    // Steps in notification collection
     const notifications = await database.collection("Notifications")
+        // Keeps only notifications addressed to user
         .find({to: username}, {projection: {_id: 0}})
+        // Diplay newest first, sorted in descending order
         .sort({createdAt: -1})
+        // Return maximum of 20 
         .limit(20)
+        // Turns result to a normal list
         .toArray();
     response.json(notifications);
 })
 
-// Follow / unfollow
+// Toggle follow
 app.post('/M01095133/toggle-follow', async (request, response) => {
     try {
+        // Reads followers and following
         const follower = String(request.body.follower || '');
         const following = String(request.body.following || '');
+        // Request is rejected if either is missing or the same person
         if (!follower || !following || follower === following)
             return response.json({ success: false, error: 'Invalid request' });
 
+        // Looks for a document where a follower already follows this person
         const follows = database.collection('Follows');
         const existing = await follows.findOne({ follower, following });
 
         if (existing) {
-            await follows.deleteOne({ follower, following });             // unfollow
+            // Already following: delete document to unfollow
+            await follows.deleteOne({ follower, following }); // Unfollow
         } else {
-            await follows.insertOne({ follower, following, createdAt: new Date() });   // follow
+            // Not following: insert new document to follow
+            // Creates notification for the user being followed
+            await follows.insertOne({ follower, following, createdAt: new Date() }); // Follow
             await database.collection('Notifications').insertOne({
                 to: following, from: follower, type: 'follow', createdAt: new Date()
             });
@@ -198,10 +211,13 @@ app.post('/M01095133/toggle-follow', async (request, response) => {
 // User following
 app.get('/M01095133/my-following', async (request, response) => {
     try {
+        // Looks at who the user follows
         const username = String(request.query.username || '');
+        // FInds every follow document where a user is a follower
         const follows = await database.collection('Follows')
             .find({ follower: username })
             .toArray();
+        // Turn each document into its following value using map
         response.json(follows.map(follow => follow.following));
     } catch (error) {
         console.error(error);

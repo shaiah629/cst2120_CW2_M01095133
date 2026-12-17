@@ -158,47 +158,65 @@ async function processLogin() {
 // Load suggested users function
 async function loadSuggestedUsers() {
     const me = sessionStorage.loggedInUsr;
+    // Asks server for the list of users (username and name)
     const response = await fetch('/M01095133/suggested-users');
     const users = await response.json();
 
+    // followingList starts emtpy
     let followingList = [];
+    // If user is logged in, asks the server who the user follows
     if (me) {
         const res = await fetch('/M01095133/my-following?username=' + encodeURIComponent(me));
         followingList = await res.json();
     }
 
+    // Finds every suggested list on the page and loops over
+    // Each list is cleared first to avoid duplicates
     document.querySelectorAll('.SuggestedList').forEach(list => {
         list.innerHTML = '';
         users
+            // Filter removes the logged in user from suggested list
             .filter(user => user.username !== me)
+            // Keeps the first 5 users on the list
             .slice(0, 5)
+            // Runs code below for each user
             .forEach(user => {
+                // Creates list item with class name "SuggestedItem"
                 const item = document.createElement('li');
                 item.className = 'SuggestedItem';
 
+                // Creates span item, puts username inside of it
                 const name = document.createElement('span');
                 name.textContent = user.username;
                 item.append(name);
 
+                // Only logged in users gets follow button, when logged out only usernames are displayed
                 if (me) {
+                    // Creates a button item with class name button
                     const button = document.createElement('button');
                     button.type = 'button';
                     button.className = 'FollowButton';
+                    // Checks if user is in following list
                     const isFollowing = followingList.includes(user.username);
+                    // '✓' already following, tooltip says "Unfollow"
+                    // '+' not yet following, tooltip says "Follow"
                     button.textContent = isFollowing ? '✓' : '+';
                     button.title = isFollowing ? 'Unfollow' : 'Follow';   // tooltip on hover
                     button.classList.toggle('Following', isFollowing);
 
+                    // Follow button onclick
                     button.onclick = async () => {
+                        // Sends a POST to route
                         const response = await fetch('/M01095133/toggle-follow', {
                             method: 'POST',
                             headers: { 'Content-Type': 'application/json' },
                             body: JSON.stringify({ follower: me, following: user.username })
                         });
                         const result = await response.json();
-                        console.log('Follow result:', result);
 
+                        // If not success, it stops
                         if (!result.success) return;
+                        // Otherwise, redraw suggested lists and refresh user follower count
                         loadSuggestedUsers();
                         loadFollowStats();
                     };
@@ -336,31 +354,39 @@ function showPosts(container, posts) {
         commentButton.alt = "Comment";
         commentButton.src = "/Assets/Images/CommentButton.svg";
 
-        // Comment on click
+        // Comment onclick
         commentButton.onclick = () => {
             if (!sessionStorage.loggedInUsr) return;
             openCommentPopup(post._id);
         };
 
         // Comment count
+        // Creates span item
         const commentCount = document.createElement("span");
         commentCount.textContent = (post.comments || []).length;
 
+        // Creates div item with class name "PostFooter"
         const footer = document.createElement("div");
         footer.className = "PostFooter";
         footer.append(likeButton, likeCount, commentButton, commentCount);
         card.append(footer);
 
+        // Creates div item with class name "CommentList"
         const commentList = document.createElement('div');
         commentList.className = "CommentList";
 
+        // Turns each comment into text under the post
+        // Loops over post comments with comment as the current one
         (post.comments || []).forEach(comment => {
+            // Creates p item with class name "CommentLine"
             const line = document.createElement("p");
             line.className = "CommentLine";
 
+            // Handles old comments
             if (typeof comment === "string") {
                 line.textContent = comment;
             }
+            // Handles new comments and are saved as objects
             else {
                 const author = document.createElement("span");
                 author.className = "CommentUsername";
@@ -379,24 +405,32 @@ async function loadPosts() {
     const response = await fetch('/M01095133/posts');
     const posts = await response.json();
 
+    // calling showPosts() function in "HomePosts" and "ProfilePosts"
     showPosts(document.getElementById('HomePosts'), posts);
     showPosts(document.getElementById('ProfilePosts'),
+        // Posts in user profile should belong to logged in user
         posts.filter(post => post.username === sessionStorage.loggedInUsr));
 }
-loadPosts();
+loadPosts(); // Calling loadPosts()
 
 // Create post function
 async function createPost() {
     const message = document.getElementById('PostMessage');
+    // If not logged in, display message.textContent
     if (!sessionStorage.loggedInUsr) {
         message.textContent = 'Please log in to post';
         return;
     }
 
+    // Create empty package
     const formData = new FormData();
+    // Add logged in username under "username"
     formData.append('username', sessionStorage.loggedInUsr);
+    // Takes what the user typed in textarea and adds it under "text"
     formData.append('text', document.getElementById('PostText').value);
+    // Looks at file input, and takes the first one
     const image = document.getElementById('PostImage').files[0];
+    // only adds image to package if one was chosen
     if (image) formData.append('myFile', image);
 
     const response = await fetch('/M01095133/post', { method: 'POST', body: formData });
@@ -416,28 +450,32 @@ async function createPost() {
 // Load notifications function
 async function loadNotifications() {
     const list = document.getElementById('NotificationList');
+    // If not logged in, display list.textContent
     if (!sessionStorage.loggedInUsr) {
         list.textContent = 'Please log in to see your notifications';
         return;
     }
-    //aeiurhga add comments tommroew
+    // Asks server for the user's notifications
     const response = await fetch('/M01095133/get-notifications?username='
         + encodeURIComponent(sessionStorage.loggedInUsr));
     const notifications = await response.json();
-    console.log('Notifications:', notifications);
 
+    // Clears anything already in the list
+    // If list is emtpy, display list.textContent
     list.innerHTML = '';
     if (notifications.length === 0) {
         list.textContent = 'No notifications yet';
         return;
     }
 
+    // Lookup table from each notification type to message shown after the username
     const messages = {
         like: ' liked your post',
         comment: ' commented on your post',
         follow: ' started following you'
     };
 
+    // Runs the code once for each notification with "note" as the current notification
     notifications.forEach(note => {
         const item = document.createElement('p');
         item.className = 'NotificationItem';
