@@ -157,24 +157,70 @@ async function processLogin() {
 
 // Load suggested users function
 async function loadSuggestedUsers() {
-    const response = await fetch("/M01095133/suggested-users");
+    const me = sessionStorage.loggedInUsr;
+    const response = await fetch('/M01095133/suggested-users');
     const users = await response.json();
-    const lists = document.querySelectorAll(".SuggestedList");
-    console.log("Users:", users.length, "Lists found:", lists.length);
 
-    lists.forEach(list => {
-        list.innerHTML = "";
+    let followingList = [];
+    if (me) {
+        const res = await fetch('/M01095133/my-following?username=' + encodeURIComponent(me));
+        followingList = await res.json();
+    }
+
+    document.querySelectorAll('.SuggestedList').forEach(list => {
+        list.innerHTML = '';
         users
-            .filter(user => user.username !== sessionStorage.loggedInUsr) // Hides logged in user from list
+            .filter(user => user.username !== me)
             .slice(0, 5)
             .forEach(user => {
-                const item = document.createElement("li");
-                item.textContent = user.username;
-                list.appendChild(item);
+                const item = document.createElement('li');
+                item.className = 'SuggestedItem';
+
+                const name = document.createElement('span');
+                name.textContent = user.username;
+                item.append(name);
+
+                if (me) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'FollowButton';
+                    const isFollowing = followingList.includes(user.username);
+                    button.textContent = isFollowing ? '✓' : '+';
+                    button.title = isFollowing ? 'Unfollow' : 'Follow';   // tooltip on hover
+                    button.classList.toggle('Following', isFollowing);
+
+                    button.onclick = async () => {
+                        const response = await fetch('/M01095133/toggle-follow', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ follower: me, following: user.username })
+                        });
+                        const result = await response.json();
+                        console.log('Follow result:', result);
+
+                        if (!result.success) return;
+                        loadSuggestedUsers();
+                        loadFollowStats();
+                    };
+                    item.append(button);
+                }
+                list.append(item);
             });
     });
 }
 loadSuggestedUsers();
+
+// Load follow stats function
+async function loadFollowStats() {
+    const stats = document.getElementById('ProfileStats');
+    if (!sessionStorage.loggedInUsr) return;
+
+    const response = await fetch('/M01095133/follow-stats?username='
+        + encodeURIComponent(sessionStorage.loggedInUsr));
+    const result = await response.json();
+    stats.textContent = result.followers + ' followers · ' + result.following + ' following';
+}
+loadFollowStats();
 
 // Display username in profile
 document.getElementById("ProfileUsername").textContent =
@@ -366,3 +412,42 @@ async function createPost() {
         message.textContent = result.error;
     }
 }
+
+// Load notifications function
+async function loadNotifications() {
+    const list = document.getElementById('NotificationList');
+    if (!sessionStorage.loggedInUsr) {
+        list.textContent = 'Please log in to see your notifications';
+        return;
+    }
+    //aeiurhga add comments tommroew
+    const response = await fetch('/M01095133/get-notifications?username='
+        + encodeURIComponent(sessionStorage.loggedInUsr));
+    const notifications = await response.json();
+    console.log('Notifications:', notifications);
+
+    list.innerHTML = '';
+    if (notifications.length === 0) {
+        list.textContent = 'No notifications yet';
+        return;
+    }
+
+    const messages = {
+        like: ' liked your post',
+        comment: ' commented on your post',
+        follow: ' started following you'
+    };
+
+    notifications.forEach(note => {
+        const item = document.createElement('p');
+        item.className = 'NotificationItem';
+
+        const author = document.createElement('span');
+        author.className = 'CommentUsername';
+        author.textContent = '@' + note.from;
+
+        item.append(author, messages[note.type] || ' interacted with you');
+        list.append(item);          // this line puts it on the page
+    });
+}
+loadNotifications();

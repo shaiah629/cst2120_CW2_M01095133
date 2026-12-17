@@ -378,3 +378,34 @@ footer {
     font-weight: bold;
 }
 
+/* Notification item formatting */
+.NotificationItem {
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1.5px solid #dddddd;
+    border-radius: 15px;
+}
+
+.SuggestedItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Follow button styling */
+.FollowButton {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid #dddddd;
+    border-radius: 50%;
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.FollowButton.Following {
+    background: #1f1f1f; /* filled once you follow */
+    border-color: #1f1f1f;
+    color: white; /* your * rule sets text to black, so override it */
+}

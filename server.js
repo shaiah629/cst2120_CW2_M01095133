@@ -95,7 +95,7 @@ app.get('/M01095133/posts', async (request, response) => {
     response.json(posts);
 });
 
-// Like and unlike
+// Like / unlike
 app.post("/M01095133/like", async (request, response) => {
     // Pulls post id and username 
     const {postId} = request.body;
@@ -117,6 +117,13 @@ app.post("/M01095133/like", async (request, response) => {
     await posts.updateOne({_id: id},
         alreadyLiked ? {$pull: {likes: username}}
                      : {$addToSet: {likes: username}});
+                    
+    // Notify post owner
+    if (!alreadyLiked && post.username !== username) {
+        await database.collection("Notifications").insertOne({
+            to: post.username, from: username, type: 'like', createdAt: new Date()
+        });
+    }
     response.json({success: true});
 });
 
@@ -131,10 +138,85 @@ app.post("/M01095133/comment", async (request, response) => {
         return response.json({success: false, error: "Write a comment first!"});
 
     // Database collection
-    await database.collection("Posts").updateOne(
-        {_id: new ObjectId(postId)},
+    const posts = database.collection("Posts");
+    const id = new ObjectId(postId);
+    const post = await posts.findOne({_id: id});
+    if (!post)
+        return response.json({success: false, error: "Post not found"});
+    
+    await posts.updateOne({_id: id},
         {$push: {comments: {username, text, createdAt: new Date()}}});
+
+    if (post.username !== username) {
+        await database.collection("Notifications").insertOne({
+            to: post.username, from: username, type: "comment", createdAt: new Date()
+        });
+    }
     response.json({success: true});
+});
+
+// Get notifications
+app.get("/M01095133/get-notifications", async (request, response) => {
+    const username = String(request.query.username || "");
+    if(!username)
+        return response.json([]);
+
+    const notifications = await database.collection("Notifications")
+        .find({to: username}, {projection: {_id: 0}})
+        .sort({createdAt: -1})
+        .limit(20)
+        .toArray();
+    response.json(notifications);
+})
+
+// Follow / unfollow
+app.post('/M01095133/toggle-follow', async (request, response) => {
+    try {
+        const follower = String(request.body.follower || '');
+        const following = String(request.body.following || '');
+        if (!follower || !following || follower === following)
+            return response.json({ success: false, error: 'Invalid request' });
+
+        const follows = database.collection('Follows');
+        const existing = await follows.findOne({ follower, following });
+
+        if (existing) {
+            await follows.deleteOne({ follower, following });             // unfollow
+        } else {
+            await follows.insertOne({ follower, following, createdAt: new Date() });   // follow
+            await database.collection('Notifications').insertOne({
+                to: following, from: follower, type: 'follow', createdAt: new Date()
+            });
+        }
+        response.json({ success: true });
+    } catch (error) {
+        console.error(error);
+        response.json({ success: false, error: 'Could not update follow' });
+    }
+});
+
+// User following
+app.get('/M01095133/my-following', async (request, response) => {
+    try {
+        const username = String(request.query.username || '');
+        const follows = await database.collection('Follows')
+            .find({ follower: username })
+            .toArray();
+        response.json(follows.map(follow => follow.following));
+    } catch (error) {
+        console.error(error);
+        response.json([]);
+    }
+});
+
+// Follower / following counts
+app.get('/M01095133/follow-stats', async (request, response) => {
+    const username = String(request.query.username || '');
+    const follows = database.collection('Follows');
+    response.json({
+        followers: await follows.countDocuments({following: username}),
+        following: await follows.countDocuments({follower: username})
+    });
 });
 
 // Pages
