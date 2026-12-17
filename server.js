@@ -74,6 +74,31 @@ app.get("/M01095133/search-users", async (request, response) => {
     }
 });
 
+// Search posts
+app.get("/M01095133/search-posts", async (request, response) => {
+    try {
+        const query = String(request.query.q || "").trim();
+        if (!query)
+            return response.json([]);
+
+        // Typing special characters won't break the search
+        const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+        // Database collection
+        const posts = await database.collection("Posts")
+            .find({text: {$regex: safeQuery, $options: "i"}})
+            // Sort by newest in descending order
+            .sort({createdAt: -1})
+            .limit(10)
+            .toArray();
+        response.json(posts);
+    }
+    catch (error) {
+        console.error(error);
+        response.json([]);
+    }
+});
+
 // Suggested users
 app.get("/M01095133/suggested-users", async (request, response) => {
     const users = await database.collection('Users')

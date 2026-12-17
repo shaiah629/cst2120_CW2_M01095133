@@ -137,6 +137,7 @@ footer {
     background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M4 4L20 20M20 4L4 20'/></svg>") center / contain no-repeat;
 }
 
+/* Search reuslts formatting */
 #SearchResults {
     display: none; /* Hidden when empty */
     position: absolute;
@@ -160,6 +161,10 @@ footer {
 
 #SearchResults p {
     padding: 6px 0;
+}
+
+.SearchHeading {
+    font-weight: bold;
 }
 
 /* Links formatting */
@@ -202,7 +207,7 @@ footer {
 
 .SuggestedUsers {
     border-style: solid;
-    border-width: 3px;
+    border-width: 1.5px;
     border-color: #dddddd;
     border-radius: 20px;
     padding: 20px;
@@ -213,7 +218,8 @@ footer {
     padding: 0px;
 }
 
-.SuggestedList .ProfileLink {
+.SuggestedList .ProfileLink,
+#SearchResults .ProfileLink {
     font-weight: normal;
 }
 
@@ -227,6 +233,7 @@ footer {
     align-items: center;
     flex-direction: column;
     background-color: #ffffff;
+    border-width: 1.5px;
     border-style: solid;
     border-color: #dddddd;
     border-radius: 30px;
@@ -291,6 +298,8 @@ footer {
     width: 150px;
     padding: 6px;
     margin-bottom: 10px;
+    color: white;
+    background-color: #1f1f1f;
     border-style: none;
     border-radius: 30px;
     font-size: 16px;
@@ -316,6 +325,7 @@ footer {
 }
 
 .Post {
+    border-width: 1.5;
     border-style: solid;
     border-radius: 30px;
     border-color: #dddddd;
@@ -450,8 +460,27 @@ footer {
     cursor: pointer;
 }
 
-.FollowButton.Following {
+#ProfileFollowButton {
+    align-self: center;
+    height: 40px;
+    width: 150px;
+    padding: 6px;
+    margin-bottom: 10px;
+    color: #000000;
+    background-color: #ffffff;
+    border: 1.5px solid #dddddd;
+    border-radius: 30px;
+    font-size: 16px;
+}
+
+.FollowButton.Following,
+#ProfileFollowButton.Following {
     background: #1f1f1f; /* Filled once you follow */
     border-color: #1f1f1f;
     color: white;
+}
+
+/* Profile stats formatting */
+#ProfileStats {
+    padding-bottom: 20px
 }
