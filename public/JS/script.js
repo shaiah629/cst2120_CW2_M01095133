@@ -259,7 +259,7 @@ async function loadSuggestedUsers() {
             // Filter removes the logged in user from suggested list
             .filter(user => user.username !== me)
             // Keeps the first 5 users on the list
-            .slice(0, 5)
+            .slice(0, 3)
             // Runs code below for each user
             .forEach(user => {
                 // Creates list item with class name "SuggestedItem"
@@ -614,7 +614,7 @@ document.addEventListener("click", (event) => {
 
 // Load daily prompt function
 async function loadDailyPrompt() {
-    const response = await fetch("/M01095133/dailt-prompt");
+    const response = await fetch("/M01095133/daily-prompt");
     const result = await response.json();
 
     document.querySelectorAll(".DailyPrompt").forEach(element => {

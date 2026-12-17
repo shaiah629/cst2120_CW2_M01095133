@@ -16,7 +16,7 @@ export async function generateArtPrompt() {
         model,
         messages: [
             {role: "system", content: "You are an art prompt generator."},
-            {role: "user", content: "Give me one creative art prompt for today. Reply with only the prompt, in one or two sentences."}
+            {role: "user", content: "Give me short one line creative art prompt for today. Reply with only the prompt."}
         ]
     });
     return response.choices[0].message.content.trim();
