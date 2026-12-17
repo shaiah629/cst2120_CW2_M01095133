@@ -9,11 +9,21 @@
     color: #000;
 }
 
+
 body {
     margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+/* Hidden heading */
+.VisuallyHidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
 }
 
 /* Page formatting */
@@ -142,8 +152,7 @@ footer {
     display: none; /* Hidden when empty */
     position: absolute;
     top: 100%;
-    left: 25.5%;
-    width: 30%;
+    width: 100%;
     max-height: 300px;
     overflow-y: auto; /* Scrolls if there are many results */
     box-sizing: border-box;
@@ -244,7 +253,7 @@ footer {
     margin: 45px auto;
 }
 
-.FormLayout h1 {
+.FormLayout h2 {
     font-size: 20px;
     font-weight: bold;
     margin-bottom: 20px;   
@@ -325,7 +334,7 @@ footer {
 }
 
 .Post {
-    border-width: 1.5;
+    border-width: 1.5px;
     border-style: solid;
     border-radius: 30px;
     border-color: #dddddd;

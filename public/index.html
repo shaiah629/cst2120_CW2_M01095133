@@ -3,18 +3,19 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="icon" type="image/png" href="/../Assets/Images/ArtifyFavicon.png">
-        <link rel="stylesheet" type="text/css" href="/../CSS/styles.css">
-        <script src="/../JS/script.js" defer></script> 
+        <link rel="icon" type="image/png" href="/Assets/Images/ArtifyFavicon.png">
+        <link rel="stylesheet" type="text/css" href="/CSS/styles.css">
+        <script src="/JS/script.js" defer></script> 
         <title>Artify</title>
     </head>
 
     <body>
+        <h1 class="VisuallyHidden">Artify</h1>
+
         <!-- Navigation bar -->
         <nav id="NavBar">
             <a href="/M01095133/Home">
-                <img src="/../Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
-                <form role="Search">
+                <img src="/Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
             </a>
 
             <form role="search" id="SearchForm">
@@ -36,7 +37,7 @@
              <!-- Home page -->
             <section id="Home" class="Page">
                 <div class="Column" id="Feed">
-                    <p class="PageTitle">Feed</p>
+                    <h2 class="PageTitle">Feed</h2>
                     <!-- Home page posts -->
                     <div id="HomePosts"></div>
                 </div> 
@@ -64,7 +65,7 @@
             <!-- Notifications page -->
             <section id="Notifications" class="Page">
                 <div class="Column" id="Notification">
-                    <p class="PageTitle">Notifications</p>
+                    <h2 class="PageTitle">Notifications</h2>
                     <div id="NotificationList"></div>
                 </div>
 
@@ -92,7 +93,7 @@
             <section id="Register" class="Page">
                 <div class="FormLayout" id="RegisterForm">
                     <form>
-                        <h1>Register</h1>
+                        <h2>Register</h2>
                         <p class="FieldTitle">Name:</p>
                         <input type="text" id="NameRegister">
                         <p class="FormError" id="NameError"></p>
@@ -119,7 +120,7 @@
             <section id="Login" class="Page">
                 <div class="FormLayout" id="LoginForm">
                     <form>
-                        <h1>Login</h1>
+                        <h2>Login</h2>
                         <p class="FieldTitle">Username:</p>
                         <input type="text" id="UsernameLogin">
                         <p class="FormError" id="UsernameErrorLogin"></p>
@@ -137,10 +138,10 @@
 
             <!-- Profile page -->
             <section id="Profile" class="Page">
-                <div id="UserPofile" class="Column">
-                    <p class="PageTitle" id="ProfileUsername"></p>
+                <div id="UserProfile" class="Column">
+                    <h2 class="PageTitle" id="ProfileUsername">Profile</h2>
                     <p id="ProfileStats"></p>
-                    <button type="button" id="ProfileFollowButton" id="ProfileFollowButton"></button>
+                    <button type="button" id="ProfileFollowButton" class="FollowButton"></button>
                     <div id="ProfilePosts"></div>
                 </div>
 
@@ -169,7 +170,7 @@
         <div id="PostPopup">
             <div class="PopupBox">
                 <textarea id="PostText" rows="5" placeholder="What's up?"></textarea>
-                <input type="file" id="PostImage" accept="image/*"></input>
+                <input type="file" id="PostImage" accept="image/*">
                 <p id="PostMessage"></p>
                 <div class="PopupButtons">
                     <button type="button" class="Submit" onclick="createPost()">Post</button>
@@ -181,7 +182,7 @@
         <!-- Comment Popup -->
          <div id="CommentPopup">
             <div class="PopupBox">
-                <h3>Write a comment</h3>
+                <h1>Write a comment</h1>
                 <textarea id="CommentText" rows="4" maxlength="300" placeholder="Write a comment..."></textarea>
                 <p id="CommentMessage"></p>
                 <div class="PopupButtons">
@@ -191,4 +192,4 @@
             </div>
         </div>
     </body>
-</html
+</html>
