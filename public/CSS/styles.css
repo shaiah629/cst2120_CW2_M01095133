@@ -35,8 +35,8 @@ body {
 
 .Column.SuggestedLayout {
     display: flex;
-    flex-direction: column; /* needed for the footer */
-    box-sizing: border-box; /* keeps padding inside the height */
+    flex-direction: column; /* Needed for the footer */
+    box-sizing: border-box; /* Keeps padding inside the height */
     position: sticky;
     top: 72px;
     align-self: start;
@@ -111,7 +111,7 @@ footer {
     width: auto;
 }
 
-/* Search bar stying + formatting */
+/* Search bar formatting + styling */
 #SearchBar {
     padding: 10px 12px;
     width: 30vw; /* Sizes search bar to 30% of browser window width */
@@ -120,6 +120,46 @@ footer {
     border-width: 3px;
     border-radius: 30px;
     border-color: #dddddd;
+}
+
+/* Search form formatting + styling */
+#SearchForm {
+    position: relative; /* The dropdown is positioned against this */
+}
+
+/* Cancel button styling */
+#SearchBar::-webkit-search-cancel-button {
+    -webkit-appearance: none; 
+    appearance: none;
+    height: 12px;
+    width: 12px;
+    cursor: pointer;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M4 4L20 20M20 4L4 20'/></svg>") center / contain no-repeat;
+}
+
+#SearchResults {
+    display: none; /* Hidden when empty */
+    position: absolute;
+    top: 100%;
+    left: 25.5%;
+    width: 30%;
+    max-height: 300px;
+    overflow-y: auto; /* Scrolls if there are many results */
+    box-sizing: border-box;
+    padding: 10px 15px;
+    background: white;
+    border: 1.5px solid #dddddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Adds drop shadow */
+    z-index: 150; /* Above the page content */
+}
+
+#SearchResults:not(:empty) {
+    display: block; /* Only shows when it has something in it */
+}
+
+#SearchResults p {
+    padding: 6px 0;
 }
 
 /* Links formatting */
@@ -267,7 +307,6 @@ footer {
 }
 
 /* Post formatting */
-
 #ProfilePosts {
     margin-top: 20px;
 }
@@ -330,13 +369,13 @@ footer {
 /* Popup formatting */
 #PostPopup,
 #CommentPopup {
-    display: none; /* hidden until Post is clicked */
+    display: none; /* Hidden until Post is clicked */
     position: fixed;
-    inset: 0; /* covers the whole screen */
-    background: rgba(0, 0, 0, 0.5); /* dims the page */
+    inset: 0; /* Covers the whole screen */
+    background: rgba(0, 0, 0, 0.5); /* Dims the page */
     justify-content: center;
     align-items: center;
-    z-index: 200; /* above the nav */
+    z-index: 200; /* Above the nav */
 }
 
 /* Popup box formatting */
@@ -354,11 +393,11 @@ footer {
 /* Popup box text area formatting */
 .PopupBox textarea {
     width: 100%;
-    box-sizing: border-box; /* keeps the padding inside the width */
-    padding: 12px; /* space between text and border */
+    box-sizing: border-box; /* Keeps the padding inside the width */
+    padding: 12px; /* Space between text and border */
     border: 1.5px solid #dddddd;
     border-radius: 12px;
-    resize: none; /* stops it being dragged bigger */
+    resize: none; /* Stops it being dragged bigger */
 }
 
 /* Popup buttons formatting */
@@ -405,7 +444,7 @@ footer {
 }
 
 .FollowButton.Following {
-    background: #1f1f1f; /* filled once you follow */
+    background: #1f1f1f; /* Filled once you follow */
     border-color: #1f1f1f;
-    color: white; /* your * rule sets text to black, so override it */
+    color: white;
 }

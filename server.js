@@ -49,6 +49,31 @@ app.post("/M01095133/login", async (request, response) => {
     response.json({success: true, username: user.username});
 });
 
+// Search users
+app.get("/M01095133/search-users", async (request, response) => {
+    try {
+        // Reads ?q= as part of the address which is the user input
+        const query = String(request.query.q || "").trim();
+        // If search is empty, return empty list
+        if (!query)
+            return response.json([]);
+
+        // Database collection "Users" 
+        const users = await database.collection("Users")
+            // Keeps documents that match condition
+            .find({username: {$regex: query, $options: "i"}},
+                  {projection: {_id: 0, username: 1, name: 1}})
+                  // Return 10 matches 
+            .limit(10)
+            .toArray();
+        // Sends list back to page as JSON
+        response.json(users);
+    } catch (error) {
+        console.error(error);
+        response.json([]);
+    }
+});
+
 // Suggested users
 app.get("/M01095133/suggested-users", async (request, response) => {
     const users = await database.collection('Users')

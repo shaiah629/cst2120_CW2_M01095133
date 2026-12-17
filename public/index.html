@@ -16,11 +16,13 @@
                 <img src="/../Assets/Images/ArtifyLogo.svg" id="LogoImage" alt="Artify logo">
                 <form role="Search">
             </a>
-                    
-            <input id="SearchBar" type="search" placeholder="Search">
+
+            <form role="search" id="SearchForm">
+                <input id="SearchBar" type="search" placeholder="Search">
+                <div id="SearchResults"></div>
+            </form>       
                 
-            </form>
-                <ul id="NavLinks">
+            <ul id="NavLinks">
                 <li><a href="/M01095133/Home">Home</a></li>
                 <li><a href="/M01095133/Notifications">Notifications</a></li>
                 <li><a id="RegisterLink" href="/M01095133/Register">Register</a></li>
@@ -34,6 +36,7 @@
              <!-- Home page -->
             <section id="Home" class="Page">
                 <div class="Column" id="Feed">
+                    <p class="PageTitle">Feed</p>
                     <!-- Home page posts -->
                     <div id="HomePosts"></div>
                 </div> 

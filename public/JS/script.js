@@ -155,6 +155,43 @@ async function processLogin() {
     }
 }
 
+// Search bar
+// Takes "SeachBar" and stores it in searchBar
+const searchBar = document.getElementById("SearchBar");
+
+// Tells browser to run the function inside every time a key is passed
+searchBar.addEventListener("keydown", async (event) => {
+    // If not "Enter", stops function
+    if (event.key !== "Enter") return;
+    event.preventDefault(); // Stops the form reloading the page
+
+    const results = document.getElementById("SearchResults");
+    const query = searchBar.value.trim();
+    // If box is empty, clears old results and stops
+    if (!query) {
+        results.innerHTML = "";
+        return;
+    }
+
+    // Sends seach text to search-users route and waits for response
+    const response = await fetch("/M01095133/search-users?q=" + encodeURIComponent(query));
+    const users = await response.json();
+
+    // Clears previous search results
+    results.innerHTML = "";
+    // If server finds nobody, display results.textContent
+    if (users.length === 0) {
+        results.textContent = "No users found";
+        return;
+    }
+    // Loops over each matching user, creates p item and adds to results box
+    users.forEach(user => {
+        const item = document.createElement("p");
+        item.textContent = "@" + user.username;
+        results.append(item);
+    });
+});
+
 // Load suggested users function
 async function loadSuggestedUsers() {
     const me = sessionStorage.loggedInUsr;
@@ -198,6 +235,7 @@ async function loadSuggestedUsers() {
                     button.className = 'FollowButton';
                     // Checks if user is in following list
                     const isFollowing = followingList.includes(user.username);
+
                     // '✓' already following, tooltip says "Unfollow"
                     // '+' not yet following, tooltip says "Follow"
                     button.textContent = isFollowing ? '✓' : '+';
@@ -216,7 +254,7 @@ async function loadSuggestedUsers() {
 
                         // If not success, it stops
                         if (!result.success) return;
-                        // Otherwise, redraw suggested lists and refresh user follower count
+
                         loadSuggestedUsers();
                         loadFollowStats();
                     };
@@ -489,3 +527,9 @@ async function loadNotifications() {
     });
 }
 loadNotifications();
+
+// Close search results when clicking elsewhere
+document.addEventListener('click', (event) => {
+    if (!event.target.closest('#SearchForm'))
+        document.getElementById('SearchResults').innerHTML = '';
+});
