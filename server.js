@@ -4,7 +4,6 @@
 import express from 'express';
 import { ObjectId } from 'mongodb';
 import {database} from './connection.js';
-import bcrypt from 'bcrypt';
 import fileUpload from 'express-fileupload';
 import { v4 as uuidv4 }  from 'uuid';
 import { generateArtPrompt } from './ai-integration.js';
@@ -33,9 +32,8 @@ app.post("/M01095133/register", async (request, response) => {
     if (existing)
         return response.json({success: false, error: "Username or email already exists"});
 
-    // Hashes password + inserts registration details to collection
-    const hash = await bcrypt.hash(String(password), 10);
-    await users.insertOne({name, email, username, password: hash});
+    // Inserts registration details to collection
+    await users.insertOne({name, email, username, password});
     response.json({success: true});
 });
 
@@ -44,7 +42,7 @@ app.post("/M01095133/login", async (request, response) => {
     const {username, password} = request.body;
     const user = await database.collection("Users").findOne({username: String(username)});
     
-    if (!user || !await bcrypt.compare(String(password), user.password))
+    if (!user || !(String(password), user.password))
         return response.json({success: false, error: "Incorrect username or password"});
     
     response.json({success: true, username: user.username});
@@ -121,6 +119,7 @@ app.post("/M01095133/post", async (request, response) => {
     if (image && !image.mimetype.startsWith("image/"))
         return response.json({success: false, error: "Images only"});
 
+    // If post contains an image, save to Uploads folder then save to collection
     try {
         let imagePath = "";
         if (image) {
